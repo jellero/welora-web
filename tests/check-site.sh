@@ -51,7 +51,7 @@ expect "/index.html va su /" "301 https://www.welora.it/" "$(get www.welora.it /
 expect "/prodotto.html va su /prodotto" "301 https://www.welora.it/prodotto" "$(get www.welora.it /prodotto.html)"
 
 # File del repository che non devono uscire.
-for p in /README.md /.git/config /ops/web/compose.yml /ops/web/web-release.sh /tests/editorial-smoke.php /private/mail-config.example.php /.github/workflows/sito.yml /EDITORIAL.md; do
+for p in /README.md /.git/config /ops/web/compose.yml /ops/web/web-release.sh /tests/editorial-smoke.php /private/editorial-config.example.php /.github/workflows/sito.yml /EDITORIAL.md; do
     code="$(get www.welora.it "$p" | cut -d' ' -f1)"
     case "$code" in 403|404) echo "ok   nascosto $p ($code)" ;; *) echo "NO   $p visibile ($code)"; fail=1 ;; esac
 done

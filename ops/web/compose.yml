@@ -8,8 +8,8 @@ services:
     image: welora-web:production
     restart: unless-stopped
     env_file:
-      # Password SMTP di commerciale@welora.it: la inserisce il super admin.
-      - path: ${WEB_MAIL_ENV:-/opt/welora/config/web-mail.env}
+      # Chiave del sito per scrivere le richieste in admin: la inserisce il super admin.
+      - path: ${WEB_ADMIN_ENV:-/opt/welora/config/web-admin.env}
         required: false
     volumes:
       - ${WEB_ROOT:-/opt/welora/web}:/srv/web:ro

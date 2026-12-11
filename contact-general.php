@@ -1,14 +1,11 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/lib/welora-mailer.php';
+require_once __DIR__ . '/lib/welora-admin.php';
 
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 
-const DEFAULT_COMMERCIAL_TO = 'commerciale@welora.it';
-const DEFAULT_SUPPORT_TO = 'support@welora.it';
-const DEFAULT_FROM = 'commerciale@welora.it';
 
 function wantsJson(): bool
 {
@@ -33,75 +30,10 @@ function finish(bool $ok, string $message, int $status = 200): never
     exit;
 }
 
-function html(string $value): string
-{
-    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-}
-
 function validMailbox(string $email): bool
 {
     return filter_var($email, FILTER_VALIDATE_EMAIL) !== false
         && !preg_match('/[\r\n]/', $email);
-}
-
-function sendConfirmation(
-    string $email,
-    string $name,
-    string $reasonLabel,
-    string $replyTo,
-    string $from,
-    bool $launchOffer
-): bool {
-    $parts = preg_split('/\s+/', trim($name));
-    $firstName = ($parts && isset($parts[0])) ? $parts[0] : $name;
-    $safeFirstName = html($firstName);
-    $safeReason = html($reasonLabel);
-    $subject = 'Welora — abbiamo ricevuto la tua richiesta';
-
-    $plainLines = [
-        'Ciao ' . $firstName . ',',
-        '',
-        'abbiamo ricevuto la tua richiesta relativa a: ' . $reasonLabel . '.',
-        'La leggeremo e ti risponderemo usando il contatto più adatto.',
-    ];
-    if ($launchOffer) {
-        $plainLines[] = '';
-        $plainLines[] = 'Per la demo: ti contatteremo per fissare un appuntamento e vedere Welora con i flussi della tua struttura. Il lancio commerciale è il 15 febbraio 2027.';
-    }
-    $plainLines[] = '';
-    $plainLines[] = 'Puoi rispondere direttamente a questa email.';
-    $plainLines[] = '';
-    $plainLines[] = 'Welora';
-    $plainLines[] = 'https://www.welora.it';
-    $plain = implode("\n", $plainLines);
-
-    $offerBlock = $launchOffer
-        ? '<div style="margin:26px 0;padding:22px;border:1px solid #cfeee2;border-radius:18px;background:#f2fbf7;">'
-            . '<div style="font-size:12px;font-weight:800;color:#0c6c4d;text-transform:uppercase;letter-spacing:1px;">Demo</div>'
-            . '<div style="margin-top:8px;font-size:21px;font-weight:800;color:#172033;">Ti contattiamo per fissare la demo</div>'
-            . '<p style="margin:8px 0 0;color:#526071;font-size:13px;line-height:1.6;">Ti mostriamo Welora con i flussi della tua struttura e prepariamo insieme dati e canali. Lancio commerciale: 15 febbraio 2027.</p>'
-            . '</div>'
-        : '';
-
-    $htmlBody = '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . html($subject) . '</title></head>'
-        . '<body style="margin:0;padding:0;background:#f3f5f8;font-family:Arial,Helvetica,sans-serif;color:#172033;">'
-        . '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f3f5f8;padding:28px 14px;"><tr><td align="center">'
-        . '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;background:#ffffff;border-radius:22px;overflow:hidden;box-shadow:0 18px 55px rgba(11,18,32,.12);">'
-        . '<tr><td style="background:#0b1220;padding:32px 36px;color:#ffffff;">'
-        . '<table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td style="width:46px;height:46px;background:#40dba2;border-radius:14px;text-align:center;vertical-align:middle;color:#0b1220;font-size:24px;font-weight:800;">W</td><td style="padding-left:13px;font-size:22px;font-weight:800;">Welora</td></tr></table>'
-        . '<div style="margin-top:28px;color:#40dba2;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;">Richiesta ricevuta</div>'
-        . '<h1 style="margin:9px 0 0;font-size:31px;line-height:1.15;color:#ffffff;">Grazie, ' . $safeFirstName . '.</h1>'
-        . '</td></tr>'
-        . '<tr><td style="padding:32px 36px 22px;">'
-        . '<p style="margin:0 0 18px;font-size:16px;line-height:1.7;color:#445066;">Abbiamo ricevuto la tua richiesta relativa a <strong style="color:#172033;">' . $safeReason . '</strong>.</p>'
-        . '<p style="margin:0;font-size:16px;line-height:1.7;color:#445066;">La leggeremo e ti risponderemo usando il contatto più adatto, senza farti ripetere le informazioni che hai già inviato.</p>'
-        . $offerBlock
-        . '<p style="margin:28px 0 0;padding-top:18px;border-top:1px solid #e5e9ef;font-size:14px;line-height:1.7;color:#637083;">Vuoi aggiungere un dettaglio? <a href="mailto:' . html($replyTo) . '" style="color:#0c6c4d;font-weight:700;text-decoration:none;">Rispondi direttamente a questa email</a>.</p>'
-        . '</td></tr>'
-        . '<tr><td style="padding:23px 36px 28px;background:#0b1220;color:#aeb8c7;font-size:12px;line-height:1.6;"><strong style="color:#fff;font-size:14px;">Welora</strong><br>Ospitalità, servizi, pagamenti e automazioni nello stesso sistema.<br><a href="https://www.welora.it" style="color:#40dba2;text-decoration:none;">welora.it</a></td></tr>'
-        . '</table></td></tr></table></body></html>';
-
-    return weloraSendMail('contact-confirmation', $email, $subject, $plain, $htmlBody, $from, 'Welora', $replyTo);
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -163,51 +95,29 @@ if ($last > 0 && ($now - $last) < 30) {
 }
 @file_put_contents($rateFile, (string) $now, LOCK_EX);
 
-$commercialTo = getenv('CONTACT_TO') ?: DEFAULT_COMMERCIAL_TO;
-$supportTo = getenv('CONTACT_SUPPORT_TO') ?: DEFAULT_SUPPORT_TO;
-$from = getenv('CONTACT_FROM') ?: DEFAULT_FROM;
-$route = $reasons[$reason]['route'];
-$to = $route === 'support' ? $supportTo : $commercialTo;
-$replyTo = $route === 'support' ? $supportTo : $commercialTo;
-
-if (!validMailbox($to) || !validMailbox($from) || !validMailbox($replyTo)) {
-    error_log('[Welora contact] invalid CONTACT_TO / CONTACT_SUPPORT_TO / CONTACT_FROM configuration.');
-    finish(false, 'Configurazione email non valida sul server.', 500);
+// Chi riceve la richiesta, i testi e l'invio delle email li decide admin (Richieste dal sito, Email Welora).
+$source = (string) ($_POST['source'] ?? 'contatti');
+$payload = [
+    'request_key' => bin2hex(random_bytes(16)),
+    'source' => $source === 'demo-home' ? 'demo-home' : 'contatti',
+    'reason' => $reason,
+    'name' => $name,
+    'email' => $email,
+    'phone' => $phone,
+    'business_type' => $businessType,
+    'message' => $message,
+    'privacy' => true,
+];
+// Un secondo tentativo con la stessa chiave: admin la registra una volta sola anche se il primo era arrivato.
+$result = weloraAdminPost('/internal/admin/v1/site/requests', $payload);
+if ($result['status'] === 0 || $result['status'] >= 500) {
+    $result = weloraAdminPost('/internal/admin/v1/site/requests', $payload);
 }
-
-$reasonLabel = (string) $reasons[$reason]['label'];
-$subject = 'Welora contatto — ' . $reasonLabel;
-$body = implode("\n", [
-    'Nuova richiesta dalla pagina Contatti di Welora',
-    '',
-    'Motivo: ' . $reasonLabel,
-    'Nome: ' . $name,
-    'Email: ' . $email,
-    'Telefono: ' . ($phone !== '' ? $phone : 'non indicato'),
-    'Tipo struttura / attività: ' . ($businessType !== '' ? $businessType : 'non indicato'),
-    '',
-    'Messaggio:',
-    $message,
-    '',
-    'Privacy: informativa dichiarata letta; ricontatto richiesto/autorizzato dal mittente.',
-]);
-
-$leadSent = weloraSendMail('contact-notification-' . $reason, $to, $subject, $body, null, $from, 'Welora sito', $email);
-if (!$leadSent) {
-    finish(false, 'Il server non è riuscito a spedire la richiesta. Puoi scriverci direttamente via email.', 500);
+if ($result['status'] >= 200 && $result['status'] < 300) {
+    finish(true, 'Richiesta inviata. Ti mandiamo una conferma via email a breve.');
 }
-
-$confirmationSent = sendConfirmation(
-    $email,
-    $name,
-    $reasonLabel,
-    $replyTo,
-    $from,
-    (bool) $reasons[$reason]['offer']
-);
-
-if (!$confirmationSent) {
-    finish(true, 'Richiesta ricevuta. La conferma automatica non è stata accettata dal server mail, ma il messaggio è arrivato a Welora.');
+if ($result['status'] === 422) {
+    finish(false, 'Controlla i dati inseriti e riprova.', 422);
 }
-
-finish(true, 'Richiesta inviata. Ti abbiamo mandato una conferma via email.');
+error_log('[Welora contact] admin ha risposto ' . $result['status'] . ' alla richiesta dal sito.');
+finish(false, 'Il server non è riuscito a registrare la richiesta. Puoi scriverci direttamente a commerciale@welora.it.', 500);
