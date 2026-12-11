@@ -58,7 +58,8 @@ done
 
 # PHP funziona: il modulo contatti rifiuta una richiesta vuota.
 code="$(get www.welora.it /contact-general.php -X POST -d 'x=1' | cut -d' ' -f1)"
-expect "modulo contatti risponde (PHP attivo)" "422" "$code"
+# Il modulo rimanda (303) i browser senza JavaScript, risponde 422 a chi chiede JSON: tutti e due vogliono dire PHP attivo.
+case "$code" in 303|422) echo "ok   modulo contatti risponde ($code)" ;; *) echo "NO   modulo contatti: $code"; fail=1 ;; esac
 
 # Backoffice editoriale spento senza configurazione.
 code="$(get www.welora.it /editorial-admin.php | cut -d' ' -f1)"
