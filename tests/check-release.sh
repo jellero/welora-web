@@ -43,6 +43,8 @@ expect "senza controlli si aspetta" WEB_RELEASE_WAITING_CHECKS "$(run)"
 checks "$v1" success
 expect "primo rilascio" WEB_RELEASE_OK "$(run)"
 expect "current sulla versione 1" "$v1" "$(current)"
+cid() { docker compose -f "$work/base/current/ops/web/compose.yml" ps -q web; }
+first_container="$(cid)"
 expect "niente di nuovo" WEB_RELEASE_UP_TO_DATE "$(run)"
 
 echo "<!-- v2 -->" >> "$work/origin/privacy.html"
@@ -68,5 +70,6 @@ expect "spento con il file" WEB_RELEASE_DISABLED "$(run)"
 rm "$work/disabled"
 expect "versione corretta" WEB_RELEASE_OK "$(run)"
 expect "current sulla versione 4" "$v4" "$(current)"
+expect "solo pagine cambiate: contenitore non riavviato" "$first_container" "$(cid)"
 
 exit "$fail"

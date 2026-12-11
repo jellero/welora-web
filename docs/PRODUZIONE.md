@@ -13,7 +13,7 @@ Internet ─▶ Caddy (welora-edge, certificati)  ─▶ welora-web (Apache + PH
 - **Caddy** è l'ingresso di tutto il server. I blocchi del sito sono nel repository `jellero/welora`, in `ops/edge/Caddyfile`.
 - **Contenitore** `welora-web`: `ops/web/` (immagine `php:8.4-apache`, `mod_rewrite` per le regole di `.htaccess`, `remoteip` per l'indirizzo vero dei visitatori). Il sito è montato in sola lettura da `/opt/welora/web`, con 256 MB di memoria e 1 CPU al massimo.
 - **Cartelle sul server:**
-  - `/opt/welora/web/repo.git`: copia di GitHub;
+  - `/opt/welora/web/repo.git`: copia del solo `main` di GitHub;
   - `/opt/welora/web/releases/<commit>`: le ultime 5 versioni;
   - `/opt/welora/web/current`: il collegamento alla versione pubblicata.
 - **File nascosti:** cartelle del repository (`ops`, `tests`, `private`, `.github`) e file `.md`, `.sh`, `.yml`, `.log` e `.sqlite` rispondono 404 o 403.
@@ -33,7 +33,7 @@ Il timer `welora-web-release` (ogni 5 minuti, script `ops/web/web-release.sh` in
 1. scarica `main`; se è uguale alla versione pubblicata non fa niente;
 2. aspetta che i controlli di GitHub su quel commit siano finiti e verdi;
 3. vuole un avanzamento diretto della versione pubblicata;
-4. mette la nuova versione in `releases/`, sposta `current` e riavvia il contenitore solo se è cambiata l'immagine;
+4. mette la nuova versione in `releases/` e sposta `current`. Il sito è montato in sola lettura, quindi per pagine, CSS e PHP non serve altro: Docker lavora solo se cambia `ops/web` (il contenitore) o se il contenitore non gira. Un rilascio di sole pagine dura pochi secondi e non interrompe le visite;
 5. prova `/`, `/risorse`, `/prodotto`, `/contatti`, `/privacy`, `/academy/`, `/guide/` e `/manuale/`: se una non risponde 200, torna da solo alla versione di prima e non ritenta più quel commit.
 
 | Esito | Significato |
@@ -57,7 +57,7 @@ Ultimo esito: `/var/lib/welora-web-release/last.json` e `journalctl -u welora-we
 1. Prima versione e contenitore:
    ```bash
    mkdir -p /opt/welora/web /etc/welora
-   git clone --mirror https://github.com/jellero/welora-web.git /opt/welora/web/repo.git
+   git clone --bare --single-branch --branch main https://github.com/jellero/welora-web.git /opt/welora/web/repo.git
    install -m 755 <(git --git-dir=/opt/welora/web/repo.git show main:ops/web/web-release.sh) /usr/local/sbin/welora-web-release
    git --git-dir=/opt/welora/web/repo.git show main:ops/web/welora-web-release.service > /etc/systemd/system/welora-web-release.service
    git --git-dir=/opt/welora/web/repo.git show main:ops/web/welora-web-release.timer > /etc/systemd/system/welora-web-release.timer

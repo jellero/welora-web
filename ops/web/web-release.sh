@@ -38,9 +38,10 @@ fi
 
 GIT="git --git-dir=$BASE/repo.git"
 if [ ! -d "$BASE/repo.git" ]; then
-    git clone --quiet --mirror "$REPO_URL" "$BASE/repo.git"
+    # Solo main: niente rami delle PR.
+    git clone --quiet --bare --single-branch --branch main "$REPO_URL" "$BASE/repo.git"
 fi
-$GIT fetch --quiet --prune origin
+$GIT fetch --quiet origin +refs/heads/main:refs/heads/main
 target="$($GIT rev-parse refs/heads/main)"
 
 current=""
@@ -88,9 +89,17 @@ if [ ! -d "$dir" ]; then
     mv "$tmp" "$dir"
 fi
 
-switch_to() { # commit
+switch_to() { # commit [commit da cui si arriva]
     ln -sfn "releases/$1" "$BASE/current.new"
     mv -T "$BASE/current.new" "$BASE/current"
+    # Il sito è montato in sola lettura: per pagine, CSS e PHP basta spostare
+    # current. Docker lavora solo se cambia il contenitore (ops/web) o se non
+    # sta girando.
+    local running
+    running="$(docker compose -f "$BASE/current/ops/web/compose.yml" ps -q --status running web 2>/dev/null || true)"
+    if [ -n "$running" ] && [ -n "${2:-}" ] && $GIT diff --quiet "$2" "$1" -- ops/web; then
+        return 0
+    fi
     docker compose -f "$BASE/current/ops/web/compose.yml" up -d --build --quiet-pull >/dev/null
 }
 
@@ -114,13 +123,13 @@ healthy() {
     docker exec "$container" curl -fsS -H 'Host: www.welora.it' http://localhost/ | grep -q 'Welora'
 }
 
-switch_to "$target"
+switch_to "$target" "$current"
 if healthy; then
     state WEB_RELEASE_OK "$target" "prima: ${current:-nessuna}"
 else
     echo "$target" >> "$STATE_DIR/failed"
     if [ -n "$current" ] && [ -d "$BASE/releases/$current" ]; then
-        switch_to "$current"
+        switch_to "$current" "$target"
         state WEB_RELEASE_FAILED "$target" "tornato a $current"
     else
         state WEB_RELEASE_FAILED "$target" "nessuna versione precedente"
