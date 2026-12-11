@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# Prova il contenitore del sito con la stessa compose.yml della produzione.
+# Uso (CI): tests/check-site.sh   — serve Docker con compose v2.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+root="$(mktemp -d)"
+chmod 755 "$root"   # Apache (www-data) deve poter entrare, come in /opt/welora/web
+sha="$(git rev-parse HEAD)"
+mkdir -p "$root/releases/$sha"
+git archive HEAD | tar -x -C "$root/releases/$sha"
+ln -s "releases/$sha" "$root/current"
+
+docker network inspect welora_edge >/dev/null 2>&1 || docker network create welora_edge >/dev/null
+export WEB_ROOT="$root"
+compose=(docker compose -f "$root/current/ops/web/compose.yml")
+"${compose[@]}" up -d --build --quiet-pull
+trap '"${compose[@]}" logs --no-color | tail -50; "${compose[@]}" down -v >/dev/null 2>&1 || true' EXIT
+container="$("${compose[@]}" ps -q web)"
+
+get() { # host percorso [opzioni curl]
+    local host="$1" path="$2"; shift 2
+    docker exec "$container" curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -H "Host: $host" "$@" "http://localhost$path"
+}
+
+for i in $(seq 1 30); do
+    [ "$(get www.welora.it / | cut -d' ' -f1)" = "200" ] && break
+    sleep 1
+done
+
+fail=0
+expect() { # descrizione atteso ottenuto
+    if [ "$2" = "$3" ]; then echo "ok   $1"; else echo "NO   $1: atteso «$2», ottenuto «$3»"; fail=1; fi
+}
+
+# Pagine principali e tutte le pagine .html del sito, con l'indirizzo pulito.
+pages="/ /risorse /academy/ /guide/ /manuale/"
+for f in *.html guide/*.html; do
+    case "$f" in index.html) continue ;; esac
+    pages="$pages /${f%.html}"
+done
+for p in $pages; do
+    expect "pagina $p" "200" "$(get www.welora.it "$p" | cut -d' ' -f1)"
+done
+expect "sitemap" "200" "$(get www.welora.it /sitemap.xml | cut -d' ' -f1)"
+expect "robots" "200" "$(get www.welora.it /robots.txt | cut -d' ' -f1)"
+
+# Rimandi delle regole .htaccess.
+expect "welora.it va su www" "301 https://www.welora.it/prodotto" "$(get welora.it /prodotto)"
+expect "/index.html va su /" "301 https://www.welora.it/" "$(get www.welora.it /index.html)"
+expect "/prodotto.html va su /prodotto" "301 https://www.welora.it/prodotto" "$(get www.welora.it /prodotto.html)"
+
+# File del repository che non devono uscire.
+for p in /README.md /.git/config /ops/web/compose.yml /ops/web/web-release.sh /tests/editorial-smoke.php /private/mail-config.example.php /.github/workflows/sito.yml /EDITORIAL.md; do
+    code="$(get www.welora.it "$p" | cut -d' ' -f1)"
+    case "$code" in 403|404) echo "ok   nascosto $p ($code)" ;; *) echo "NO   $p visibile ($code)"; fail=1 ;; esac
+done
+
+# PHP funziona: il modulo contatti rifiuta una richiesta vuota.
+code="$(get www.welora.it /contact-general.php -X POST -d 'x=1' | cut -d' ' -f1)"
+# Il modulo rimanda (303) i browser senza JavaScript, risponde 422 a chi chiede JSON: tutti e due vogliono dire PHP attivo.
+case "$code" in 303|422) echo "ok   modulo contatti risponde ($code)" ;; *) echo "NO   modulo contatti: $code"; fail=1 ;; esac
+
+# Backoffice editoriale spento senza configurazione.
+code="$(get www.welora.it /editorial-admin.php | cut -d' ' -f1)"
+case "$code" in 401|503) echo "ok   backoffice editoriale chiuso ($code)" ;; *) echo "NO   backoffice editoriale: $code"; fail=1 ;; esac
+
+exit "$fail"

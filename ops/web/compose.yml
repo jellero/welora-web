@@ -1,0 +1,37 @@
+# Sito www.welora.it (docs/PRODUZIONE.md). Caddy (welora_edge) lo raggiunge
+# con il nome welora-web. Il rilascio automatico lancia:
+#   docker compose -f /opt/welora/web/current/ops/web/compose.yml up -d --build
+name: welora-web
+services:
+  web:
+    build: .
+    image: welora-web:production
+    restart: unless-stopped
+    env_file:
+      # Password SMTP di commerciale@welora.it: la inserisce il super admin.
+      - path: ${WEB_MAIL_ENV:-/opt/welora/config/web-mail.env}
+        required: false
+    volumes:
+      - ${WEB_ROOT:-/opt/welora/web}:/srv/web:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/run/apache2
+      - /var/lock/apache2
+    networks:
+      edge:
+        aliases:
+          - welora-web
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 1.0
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+networks:
+  edge:
+    external: true
+    name: welora_edge

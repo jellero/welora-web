@@ -1,0 +1,44 @@
+name: Sito
+# Controlli veloci di ogni PR e di main (docs/PRODUZIONE.md). Il rilascio
+# automatico sul server pubblica un commit di main solo se questi sono verdi.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sito-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  php:
+    name: PHP e link
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - name: Sintassi PHP
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l > /dev/null
+      - name: Link interni
+        run: php tests/check-links.php
+  contenitore:
+    name: Contenitore e pagine
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pagine, rimandi e file nascosti
+        run: bash tests/check-site.sh
+  rilascio:
+    name: Rilascio automatico
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Primo rilascio, controlli rossi, ritorno indietro
+        run: bash tests/check-release.sh

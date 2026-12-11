@@ -42,6 +42,8 @@ Per una sola anteprima grafica resta possibile usare un server statico, ma `cont
 
 ## Hosting
 
+Dall'11/12/2026 il sito si sposta sul server di produzione di Welora: contenitore Apache e PHP 8.4, rilascio automatico da `main` con i controlli «Sito» verdi. Come funziona, come si installa e come si ferma: [`docs/PRODUZIONE.md`](docs/PRODUZIONE.md). Ogni modifica passa da una PR: niente più commit diretti su `main`.
+
 La landing può essere servita come HTML statico, ma i form richiedono un hosting con **PHP 8.1+**. GitHub Pages non esegue PHP e quindi non è adatto come hosting finale.
 
 ### Invio email (SMTP)
