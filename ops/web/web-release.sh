@@ -17,6 +17,7 @@ KEEP="${WEB_KEEP_RELEASES:-5}"
 PAGES="/ /risorse /prodotto /contatti /privacy /academy/ /guide/ /manuale/"
 
 mkdir -p "$STATE_DIR" "$BASE/releases"
+chmod 755 "$BASE" "$BASE/releases"   # Apache nel contenitore legge come www-data
 exec 9>"$STATE_DIR/lock"
 if ! flock -n 9; then
     echo "WEB_RELEASE_BUSY"

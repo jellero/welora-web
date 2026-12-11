@@ -6,6 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 src="$(pwd)"
 work="$(mktemp -d)"
+chmod 755 "$work"
 script="$src/ops/web/web-release.sh"
 
 git init -q -b main "$work/origin"
@@ -59,7 +60,7 @@ expect "versione rotta: torna indietro" WEB_RELEASE_FAILED "$(run)"
 expect "di nuovo la versione 1" "$v1" "$(current)"
 expect "non ritenta la versione rotta" WEB_RELEASE_FAILED_BEFORE "$(run)"
 
-git -C "$work/origin" revert -q --no-edit HEAD
+git -C "$work/origin" revert --no-edit HEAD >/dev/null
 v4="$(git -C "$work/origin" rev-parse HEAD)"
 checks "$v4" success
 touch "$work/disabled"

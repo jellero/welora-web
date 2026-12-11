@@ -5,6 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 root="$(mktemp -d)"
+chmod 755 "$root"   # Apache (www-data) deve poter entrare, come in /opt/welora/web
 sha="$(git rev-parse HEAD)"
 mkdir -p "$root/releases/$sha"
 git archive HEAD | tar -x -C "$root/releases/$sha"
@@ -57,10 +58,10 @@ done
 
 # PHP funziona: il modulo contatti rifiuta una richiesta vuota.
 code="$(get www.welora.it /contact-general.php -X POST -d 'x=1' | cut -d' ' -f1)"
-case "$code" in 4??) echo "ok   modulo contatti risponde ($code)" ;; *) echo "NO   modulo contatti: $code"; fail=1 ;; esac
+expect "modulo contatti risponde (PHP attivo)" "422" "$code"
 
 # Backoffice editoriale spento senza configurazione.
 code="$(get www.welora.it /editorial-admin.php | cut -d' ' -f1)"
-case "$code" in 200) echo "NO   backoffice editoriale aperto"; fail=1 ;; *) echo "ok   backoffice editoriale chiuso ($code)" ;; esac
+case "$code" in 401|503) echo "ok   backoffice editoriale chiuso ($code)" ;; *) echo "NO   backoffice editoriale: $code"; fail=1 ;; esac
 
 exit "$fail"
