@@ -65,7 +65,7 @@ Ultimo esito: `/var/lib/welora-web-release/last.json` e `journalctl -u welora-we
    systemctl start welora-web-release.service; journalctl -u welora-web-release -n 5   # atteso WEB_RELEASE_OK
    systemctl enable --now welora-web-release.timer
    ```
-2. **Password SMTP** (la inserisce il super admin): copiare `ops/web/web-mail.env.example` in `/opt/welora/config/web-mail.env`, `chmod 600`, scrivere `SMTP_PASS`, poi `docker compose -f /opt/welora/web/current/ops/web/compose.yml up -d`.
+2. **Chiave del sito verso admin** (la inserisce il super admin): copiare `ops/web/web-admin.env.example` in `/opt/welora/config/web-admin.env`, `chmod 600`, scrivere `SITE_SHARED_SECRET` (uguale a quella nell'ambiente di Welora), poi `docker compose -f /opt/welora/web/current/ops/web/compose.yml up -d`. Il sito non ha password di posta: le email partono da admin (`docs/ADMIN_AUTOMATION.md` di jellero/welora).
 3. **Caddy:** copia di sicurezza di `/opt/welora/edge/Caddyfile`, copia del `ops/edge/Caddyfile` di `jellero/welora` (versione su `main`), poi `docker compose up -d --build` in `/opt/welora/edge`.
 4. **Anteprima:** il super admin crea il record A `anteprima.welora.it → 217.61.57.146` e prova il sito da `https://anteprima.welora.it`: tutte le pagine e un modulo contatti con invio vero.
 5. **Cambio DNS** (super admin): solo i record A di `welora.it` e `www.welora.it` verso 217.61.57.146. **MX, SPF, DKIM e gli altri record della posta non si toccano.** Dopo il cambio: `docker compose restart caddy` in `/opt/welora/edge`, così il certificato si chiede subito.
@@ -75,5 +75,5 @@ Lo script di rilascio si aggiorna a mano, ripetendo la riga `install` del passo 
 
 ## Cosa non c'è più
 
-- Il percorso Plesk `/var/www/vhosts/welora.it/` e il file `welora-mail-config.php`: la password SMTP arriva dall'ambiente del contenitore (`SMTP_PASS`).
+- Il percorso Plesk `/var/www/vhosts/welora.it/`, `welora-mail-config.php`, PHPMailer e la password SMTP: dall'11/12/2026 i moduli scrivono in admin e la posta parte dalle caselle di Email Welora.
 - Il backoffice editoriale SQLite (`editorial-*.php`) resta nel codice ma è spento, perché la sua configurazione non c'è. Sarà sostituito dal Marketing in admin.welora.it (tappe 2 e 3).

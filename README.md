@@ -36,7 +36,7 @@ Per provare anche il form PHP:
 php -S 127.0.0.1:8080
 ```
 
-Aprire `http://127.0.0.1:8080`. Per verificare l'invio reale serve un SMTP configurato (vedi sotto) oppure `mail()` attivo sul server locale.
+Aprire `http://127.0.0.1:8080`. In locale i moduli rispondono «non riuscito»: le richieste si registrano solo in admin (vedi sotto).
 
 Per una sola anteprima grafica resta possibile usare un server statico, ma `contact.php` non funzionerà.
 
@@ -46,33 +46,11 @@ Dall'11/12/2026 il sito si sposta sul server di produzione di Welora: contenitor
 
 La landing può essere servita come HTML statico, ma i form richiedono un hosting con **PHP 8.1+**. GitHub Pages non esegue PHP e quindi non è adatto come hosting finale.
 
-### Invio email (SMTP)
+### Moduli e email
 
-Le email del sito (notifica interna e conferma al cliente) partono via **SMTP autenticato** con PHPMailer (`lib/PHPMailer`, v6.12.0, senza Composer) tramite `lib/welora-mailer.php`. Così il mittente di busta è la casella autenticata e SPF, DKIM e DMARC risultano allineati su `welora.it`.
+Dall'11/12/2026 il sito **non manda email da solo** e non ha password di posta. I moduli (contatti e demo dalla home) controllano i dati e li scrivono in **admin.welora.it** con una chiamata firmata sulla rete interna del server (`lib/welora-admin.php`, chiave `SITE_SHARED_SECRET` in `/opt/welora/config/web-admin.env`, modello `ops/web/web-admin.env.example`). Admin sceglie la casella del team (commerciale@ o support@) e tiene la richiesta (Master → Richieste dal sito). Admin Automation fa partire l'avviso al team e la conferma a chi ha scritto dalle caselle di Email Welora, dove sta la password SMTP, con nuovi tentativi se la posta non risponde. Dettagli: `docs/ADMIN_AUTOMATION.md` del repository Welora.
 
-Con `mail()` di PHP, su Aruba il mittente di busta risultava un indirizzo Gmail invece di welora.it: SPF softfail e punteggio mail-tester 5.9/10 (ottobre 2026).
-
-Sul server **basta la password** della casella `commerciale@welora.it`: server, porta, cifratura e utente sono già nel codice (`out.postassl.it`, 465, SSL, `commerciale@welora.it`), verificati dal server di produzione. Per la posta Aruba Business `smtps.aruba.it` non va: rifiuta il login con 535.
-
-La password si legge, in ordine di priorità, da:
-
-1. variabile d'ambiente `SMTP_PASS` (con `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_FALLBACK_MAIL` facoltative);
-2. file `/var/www/vhosts/welora.it/welora-mail-config.php`, nella cartella che contiene `httpdocs` (consigliato, fuori dal web);
-3. file `httpdocs/private/mail-config.php` (escluso da git e bloccato da `private/.htaccess`).
-
-Il modello è `private/mail-config.example.php`. La password non va mai committata.
-
-Nota: sul server Plesk è impostato `mail.force_extra_parameters = -fj.ellero@gmail.com`, che forza quella Gmail come mittente di busta su ogni `mail()`. Non è modificabile dal sito: per questo l'invio passa da SMTP.
-
-Se SMTP non è configurato si usa `mail()` come prima. Se SMTP è configurato ma fallisce, l'errore finisce nel log PHP (`[Welora mail]`) e, salvo `fallback_mail => false`, si riprova con `mail()` per non perdere il lead.
-
-Variabili ambiente opzionali per i destinatari:
-
-- `CONTACT_TO`: destinatario delle richieste commerciali; fallback `commerciale@welora.it`;
-- `CONTACT_SUPPORT_TO`: destinatario di supporto, privacy e sicurezza; fallback `support@welora.it`;
-- `CONTACT_FROM`: mittente delle email del sito; fallback `commerciale@welora.it`. Deve coincidere con `SMTP_USER`.
-
-Il form invia una notifica interna e, dopo l'acquisizione valida del lead, una conferma HTML responsive con fallback `text/plain`. La conferma usa la casella del team come `Reply-To`. Il fallimento della sola conferma non invalida la ricezione del lead interno.
+Se admin non risponde, il modulo chiede di scrivere direttamente a commerciale@welora.it: la richiesta non si perde in silenzio.
 
 ## Struttura
 
@@ -86,9 +64,8 @@ Il form invia una notifica interna e, dopo l'acquisizione valida del lead, una c
 - `app.js`: navigazione mobile, selettore per tipo di struttura, calcolatore ROI e invio AJAX del form. I testi stanno nell’HTML, mai riscritti via JavaScript, così motori di ricerca e assistenti AI leggono il contenuto reale;
 - `contact.php`: adattatore del form demo della home, delega a `contact-general.php`;
 - `contact-general.php`: gestisce anche le richieste di realizzazione siti web (`reason=website`);
-- `contact-general.php`: endpoint server-side con validazione, honeypot, rate limit minimo, notifica lead e autorisposta;
-- `lib/welora-mailer.php` e `lib/PHPMailer/`: invio email via SMTP autenticato con ripiego su `mail()`;
-- `private/mail-config.example.php`: modello di configurazione SMTP;
+- `contact-general.php`: endpoint server-side con validazione, honeypot e rate limit minimo; scrive la richiesta in admin;
+- `lib/welora-admin.php`: chiamata firmata verso admin;
 - `consent.js` e `consent.css`: cookie banner, preferenze e Google Consent Mode v2;
 - `favicon.svg`: favicon Welora;
 - `assets/`: mockup SVG;
@@ -125,7 +102,7 @@ Verificare anche nella proprietà GA4 che le impostazioni di conservazione dei d
 
 ## Prima della pubblicazione
 
-1. Configurare SMTP sul server (vedi "Invio email"), poi verificare con mail-tester che il mittente di busta sia `commerciale@welora.it` e che SPF, DKIM e DMARC passino; dopo qualche settimana di invii puliti valutare DMARC `p=quarantine`.
+1. Dopo l'installazione della chiave del sito, verificare con mail-tester una conferma partita da admin: mittente `commerciale@welora.it`, SPF, DKIM e DMARC che passano; dopo qualche settimana di invii puliti valutare DMARC `p=quarantine`.
 2. Verificare che `support@welora.it` resti l'indirizzo definitivo per supporto/privacy e `commerciale@welora.it` quello per il flusso commerciale.
 3. Verificare con il consulente privacy la versione pubblicata di Privacy Policy e Cookie Policy, in particolare i periodi di conservazione e i fornitori effettivamente usati.
 4. Configurare la proprietà GA4 in coerenza con l'informativa e verificare Consent Mode con Tag Assistant.
