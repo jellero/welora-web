@@ -1,0 +1,9 @@
+[Unit]
+Description=Rilascio automatico del sito www.welora.it
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/welora-web-release
+TimeoutStartSec=15min
