@@ -11,7 +11,7 @@ Tappa 4 di Marketing Welora (`docs/MARKETING_WELORA.md` di jellero/welora, «Pag
   - testo, fonti con link e data della verifica;
   - link alla voce del manuale (`/manuale/#voce`; se la voce non c'è, l'indice);
   - link per condividere su Facebook, WhatsApp, LinkedIn e X;
-  - «Guarda su YouTube», solo quando il post è «Pubblicato»;
+  - «Guarda su YouTube», solo quando admin manda `youtube_url`: oggi mai, perché finché Google non approva il progetto i video caricati restano privati;
   - altri post dello stesso tema.
 - **Video:** è un `<video>` servito dal sito, senza iframe di YouTube e senza richieste ai social prima del clic: privacy e cookie non cambiano (`EDITORIAL.md`). Il sito accetta le richieste a pezzi (Range), quindi il video funziona anche su Safari e iPhone.
 - **Per Google e i social** ogni post ha nell'intestazione:
