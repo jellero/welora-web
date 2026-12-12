@@ -26,7 +26,7 @@ Tappa 4 di Marketing Welora (`docs/MARKETING_WELORA.md` di jellero/welora, «Pag
 `lib/risorse.php` legge `GET /internal/admin/v1/site/posts` da admin. La chiamata è firmata con la chiave del sito (`SITE_SHARED_SECRET`, la stessa dei moduli, `lib/welora-admin.php`) e passa dalla rete interna (`http://nginx:80`, `Host: admin.welora.it`).
 
 - **Cache:** il feed resta in `/var/cache/welora-web/feed.json` al massimo 5 minuti, e comunque solo fino all'uscita del post successivo (`next_release_at`). Così un post compare all'ora programmata, insieme ai social. Se admin non risponde resta la copia di prima e si riprova dopo un minuto. Anche dalla copia, un post si mostra solo dopo la sua ora.
-- **Copertina e video:** si scaricano da admin la prima volta che qualcuno li chiede (`GET …/site/posts/{id}/cover|video`) e restano in `/var/cache/welora-web/media/`. Si controlla la dimensione e il limite è di 20 MB. Quando in admin si approva una coppia nuova, la versione cambia e la vecchia si cancella. Il browser li tiene un giorno.
+- **Copertina e video:** si scaricano da admin la prima volta che qualcuno li chiede (`GET …/site/posts/{id}/cover|video`) e restano in `/var/cache/welora-web/media/`. La cartella ha un tetto di 500 MB (`WEB_CACHE_MAX_MB`, minimo 50): oltre si tolgono prima i file usati meno di recente, che si riscaricano alla visita dopo. Si controlla la dimensione e il limite è di 20 MB. Quando in admin si approva una coppia nuova, la versione cambia e la vecchia si cancella. Il browser li tiene un giorno.
 - **Testo:** è testo semplice. Una riga vuota separa i paragrafi, `## ` all'inizio della riga fa un sottotitolo, `- ` un punto di un elenco. Gli indirizzi `https://` diventano link. Tutto il resto si mostra com'è: nessun HTML del post arriva nella pagina.
 
 ## Prima l'anteprima, poi www
@@ -37,7 +37,7 @@ Tappa 4 di Marketing Welora (`docs/MARKETING_WELORA.md` di jellero/welora, «Pag
 
 ## Installazione (una volta, con il via del super admin)
 
-1. Cartella della cache: `install -d -o 33 -g 33 -m 700 /opt/welora/web-cache`. Senza questa cartella il sito usa `/tmp` del contenitore, che sta in memoria: per la prova basta, per i video veri no.
+1. Cartella della cache: `install -d -o 33 -g 33 -m 700 /opt/welora/web-cache`. Senza questa cartella il sito usa `/tmp` del contenitore, che sta in memoria: per la prova basta, per i video veri no. **È un cambio di produzione:** la cartella nuova compare al primo rilascio, quindi la PR si unisce solo con il sì del super admin.
 2. La chiave del sito è già quella dei moduli (`docs/PRODUZIONE.md`, «Installazione», passo 2). Il feed risponde solo quando admin ha `SITE_SHARED_SECRET` e la rotta (jellero/welora, PR del feed).
 3. Il rilascio automatico porta i file. `compose.yml` cambia (volume della cache), quindi al primo rilascio il contenitore si ricrea da solo.
 

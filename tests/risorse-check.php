@@ -116,6 +116,24 @@ $filtered = risorse_list_sections([$cin, $post(5, 'tariffe', '2027-01-11T09:00:0
 $check('filtro per tema', substr_count(explode('id="archivio"', $filtered)[1], '<article') === 1);
 $check('sitemap', risorse_sitemap_rows([$cin]) === "  <url><loc>https://www.welora.it/risorse/il-cin-cos-e</loc><lastmod>2027-01-12</lastmod><priority>0.6</priority></url>\n");
 
+// Tetto della cache dei media: escono prima i file usati meno di recente, mai quello appena scaricato.
+$mediaDir = $cache . '/media-prova';
+mkdir($mediaDir);
+foreach (['vecchio' => 300, 'medio' => 200, 'nuovo' => 100] as $name => $age) {
+    file_put_contents($mediaDir . '/' . $name, str_repeat('x', 1000));
+    touch($mediaDir . '/' . $name, time() - $age);
+}
+risorse_prune_media($mediaDir, 2500, $mediaDir . '/vecchio');
+$left = array_map('basename', glob($mediaDir . '/*') ?: []);
+sort($left);
+$check('tetto della cache dei media', $left === ['nuovo', 'vecchio']);
+putenv('WEB_CACHE_MAX_MB=10');
+$check('tetto minimo 50 MB', risorse_media_cap() === 50 * 1048576);
+putenv('WEB_CACHE_MAX_MB');
+$check('tetto di base 500 MB', risorse_media_cap() === 500 * 1048576);
+array_map('unlink', glob($mediaDir . '/*') ?: []);
+rmdir($mediaDir);
+
 array_map('unlink', glob($cache . '/*') ?: []);
 @rmdir($cache);
 exit($fail);

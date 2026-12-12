@@ -534,6 +534,9 @@ function risorse_media_file(array $post, string $name): ?array
                     @unlink($old);
                 }
             }
+            risorse_prune_media($dir, risorse_media_cap(), $path);
+        } elseif (filemtime($path) < time() - 3600) {
+            @touch($path); // usato di recente: è l'ultimo a uscire dalla cache
         }
 
         return ['path' => $path, 'type' => $item['type'], 'bytes' => $item['bytes']];
@@ -598,4 +601,39 @@ function risorse_send_file(array $file): void
         $left -= strlen($chunk);
     }
     fclose($handle);
+}
+
+/** Tetto della cache di copertine e video: WEB_CACHE_MAX_MB, di base 500 MB (il disco di produzione è all'80%). */
+function risorse_media_cap(): int
+{
+    $mb = (int) (getenv('WEB_CACHE_MAX_MB') ?: 500);
+
+    return max(50, $mb) * 1048576;
+}
+
+/**
+ * Tiene la cartella dei media sotto $maxBytes togliendo prima i file usati meno di recente; $keep (appena scaricato)
+ * resta sempre. Un file tolto si riscarica da admin alla prossima visita.
+ */
+function risorse_prune_media(string $dir, int $maxBytes, ?string $keep = null): void
+{
+    $files = [];
+    $total = 0;
+    foreach (glob($dir . '/*') ?: [] as $file) {
+        if (!is_file($file)) {
+            continue;
+        }
+        $size = (int) filesize($file);
+        $total += $size;
+        $files[] = ['path' => $file, 'size' => $size, 'time' => (int) filemtime($file)];
+    }
+    usort($files, static fn (array $a, array $b): int => $a['time'] <=> $b['time']);
+    foreach ($files as $file) {
+        if ($total <= $maxBytes) {
+            break;
+        }
+        if ($file['path'] !== $keep && @unlink($file['path'])) {
+            $total -= $file['size'];
+        }
+    }
 }
