@@ -109,6 +109,34 @@ $check('condividi', str_contains($main, 'https://wa.me/?text=') && str_contains(
 $check('YouTube', str_contains($main, 'href="https://www.youtube.com/watch?v=abcDEF12345"'));
 $check('post sullo stesso tema', str_contains($main, 'href="/risorse/altro-cin"'));
 
+// Due video: verticale sul telefono, orizzontale sullo schermo largo.
+$two = $post(11, 'due-video', '2027-01-12T09:00:00+01:00', ['media' => ['version' => 3,
+    'cover' => ['path' => '/a', 'type' => 'image/jpeg', 'bytes' => 1000],
+    'video' => ['path' => '/b', 'type' => 'video/mp4', 'bytes' => 5000, 'seconds' => 40],
+    'video_wide' => ['path' => '/c', 'type' => 'video/mp4', 'bytes' => 6000, 'seconds' => 40],
+    'cover_reel' => ['path' => '/d', 'type' => 'image/png', 'bytes' => 900],
+    'cover_feed' => ['path' => '/e', 'type' => 'image/jpeg', 'bytes' => 800],
+    'cover_youtube' => ['path' => '/f', 'type' => 'image/jpeg', 'bytes' => 700],
+]]);
+$twoMedia = risorse_media($two);
+$check('nomi dei formati nuovi', ($twoMedia['video_wide']['name'] ?? '') === 'video-orizzontale.mp4' && ($twoMedia['cover_reel']['name'] ?? '') === 'copertina-verticale.png' && ($twoMedia['cover_youtube']['name'] ?? '') === 'copertina-larga.jpg' && !isset($twoMedia['cover_feed']));
+$twoMain = risorse_post_main($two, [$two], dirname(__DIR__));
+preg_match_all('~<video [^>]*>~', $twoMain, $videos);
+$check('due video', count($videos[0]) === 2 && str_contains($twoMain, 'class="risorse-media risorse-media-two"'));
+$check('verticale: 1080×1920, copertina verticale, senza preload', str_contains($videos[0][0] ?? '', 'risorse-video-tall') && str_contains($videos[0][0] ?? '', 'width="1080" height="1920"') && str_contains($videos[0][0] ?? '', 'poster="/risorse/due-video/copertina-verticale.png?v=3"') && str_contains($videos[0][0] ?? '', 'preload="none"'));
+$check('orizzontale: 1920×1080, copertina larga, senza preload', str_contains($videos[0][1] ?? '', 'risorse-video-wide') && str_contains($videos[0][1] ?? '', 'width="1920" height="1080"') && str_contains($videos[0][1] ?? '', 'poster="/risorse/due-video/copertina-larga.jpg?v=3"') && str_contains($videos[0][1] ?? '', 'preload="none"'));
+$check('sorgenti dei due video', str_contains($twoMain, 'src="/risorse/due-video/video.mp4?v=3"') && str_contains($twoMain, 'src="/risorse/due-video/video-orizzontale.mp4?v=3"'));
+$check('og:image resta la copertina 1200×630', str_contains(risorse_head($header, $two), '<meta property="og:image" content="https://www.welora.it/risorse/due-video/copertina.jpg">'));
+$fallback = $two;
+unset($fallback['media']['cover_reel'], $fallback['media']['cover_youtube']);
+$fallbackMain = risorse_post_main($fallback, [$fallback], dirname(__DIR__));
+$check('senza copertine verticale e larga: la copertina del sito', substr_count($fallbackMain, 'poster="/risorse/due-video/copertina.jpg?v=3"') === 2);
+$check('solo verticale: come prima', !str_contains($main, 'risorse-video-wide') && !str_contains($main, 'risorse-media-two') && str_contains($main, 'preload="metadata"') && substr_count($main, '<video') === 1);
+$old = $post(12, 'feed-vecchio', '2027-01-12T09:00:00+01:00', ['media' => ['version' => 1, 'video' => ['path' => '/b', 'type' => 'video/mp4', 'bytes' => 5000]]]);
+$oldMain = risorse_post_main($old, [$old], dirname(__DIR__));
+$check('feed senza chiavi nuove né copertina: nessun errore', array_keys(risorse_media($old)) === ['video'] && substr_count($oldMain, '<video') === 1 && !str_contains($oldMain, 'poster='));
+$check('copertina verticale troppo grande: ignorata', !isset(risorse_media($post(13, 'x', '2027-01-01T00:00:00Z', ['media' => ['version' => 1, 'cover_reel' => ['path' => '/d', 'type' => 'image/png', 'bytes' => RISORSE_MAX_MEDIA + 1]]]))['cover_reel']));
+
 // Elenco e sitemap.
 $list = risorse_list_sections([$cin, $post(5, 'tariffe', '2027-01-11T09:00:00+01:00')], '');
 $check('elenco con ultima uscita e filtro per tema', str_contains($list, 'Ultime uscite') && str_contains($list, 'href="/risorse?tema=Adempimenti#archivio"') && str_contains($list, 'href="/risorse/tariffe"'));

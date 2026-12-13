@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * /risorse, /risorse/{post}, /risorse/{post}/copertina.jpg|png e video.mp4, /sitemap.xml (regole in .htaccess).
+ * /risorse, /risorse/{post}, /risorse/{post}/copertina[-verticale|-larga].jpg|png, video[-orizzontale].mp4, /sitemap.xml (regole in .htaccess).
  * I post arrivano da admin (lib/risorse.php). Finché i post non sono accesi (risorse_enabled) /risorse resta la
  * pagina fissa di oggi e gli indirizzi dei post rispondono 404.
  */
