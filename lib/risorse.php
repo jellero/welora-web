@@ -141,7 +141,8 @@ function risorse_url(array $post): string
 }
 
 /**
- * Copertina e video del post: [kind => [nome nel sito, tipo, byte, secondi]] solo per quelli approvati.
+ * Copertine e video del post: [kind => [nome nel sito, tipo, byte, secondi]] solo per quelli approvati.
+ * kind: cover (1200×630), video (9:16), video_wide (16:9), cover_reel (1080×1920), cover_youtube (1280×720).
  *
  * @param array<string,mixed> $post
  * @return array<string,array{name:string,type:string,bytes:int,seconds:int,version:int}>
@@ -150,7 +151,14 @@ function risorse_media(array $post): array
 {
     $media = is_array($post['media'] ?? null) ? $post['media'] : [];
     $out = [];
-    $names = ['cover' => ['image/jpeg' => 'copertina.jpg', 'image/png' => 'copertina.png'], 'video' => ['video/mp4' => 'video.mp4']];
+    // cover_feed (1080×1350) serve solo ai social: il sito non lo mostra. Un feed vecchio senza le chiavi nuove va bene.
+    $names = [
+        'cover' => ['image/jpeg' => 'copertina.jpg', 'image/png' => 'copertina.png'],
+        'video' => ['video/mp4' => 'video.mp4'],
+        'video_wide' => ['video/mp4' => 'video-orizzontale.mp4'],
+        'cover_reel' => ['image/jpeg' => 'copertina-verticale.jpg', 'image/png' => 'copertina-verticale.png'],
+        'cover_youtube' => ['image/jpeg' => 'copertina-larga.jpg', 'image/png' => 'copertina-larga.png'],
+    ];
     foreach ($names as $kind => $types) {
         $item = $media[$kind] ?? null;
         if (is_array($item) && isset($types[(string) ($item['type'] ?? '')]) && (int) ($item['bytes'] ?? 0) > 0 && (int) ($item['bytes'] ?? 0) <= RISORSE_MAX_MEDIA) {
@@ -435,15 +443,27 @@ function risorse_post_main(array $post, array $posts, string $root): string
 
     $html .= '<section class="page-section editorial-section"><div class="container editorial-article-layout"><article class="editorial-article risorse-article">';
     if (isset($media['cover']) || isset($media['video'])) {
-        $html .= '<div class="risorse-media">';
+        $html .= '<div class="risorse-media' . (isset($media['video'], $media['video_wide']) ? ' risorse-media-two' : '') . '">';
         if (isset($media['cover'])) {
             $html .= '<img class="risorse-cover" src="' . risorse_e($href . '/' . $media['cover']['name'] . '?v=' . $media['cover']['version']) . '" alt="' . $title . '" width="1200" height="630">';
         }
         if (isset($media['video'])) {
-            $poster = isset($media['cover']) ? ' poster="' . risorse_e($href . '/' . $media['cover']['name'] . '?v=' . $media['cover']['version']) . '"' : '';
-            $html .= '<video class="risorse-video" controls playsinline preload="metadata" width="1080" height="1920"' . $poster . ' aria-label="Video: ' . $title . '">'
+            // Con il video orizzontale: il verticale sul telefono, l'orizzontale sullo schermo largo (editorial.css).
+            // preload="none" su tutti e due, così il telefono non scarica il video che non vede.
+            $wide = isset($media['video_wide']);
+            $poster = static function (string $kind) use ($media, $href): string {
+                $item = $media[$kind] ?? $media['cover'] ?? null;
+
+                return $item !== null ? ' poster="' . risorse_e($href . '/' . $item['name'] . '?v=' . $item['version']) . '"' : '';
+            };
+            $html .= '<video class="risorse-video' . ($wide ? ' risorse-video-tall' : '') . '" controls playsinline preload="' . ($wide ? 'none' : 'metadata') . '" width="1080" height="1920"' . $poster('cover_reel') . ' aria-label="Video: ' . $title . '">'
                 . '<source src="' . risorse_e($href . '/video.mp4?v=' . $media['video']['version']) . '" type="video/mp4">'
                 . '<a href="' . risorse_e($href . '/video.mp4') . '">Scarica il video</a></video>';
+            if ($wide) {
+                $html .= '<video class="risorse-video risorse-video-wide" controls playsinline preload="none" width="1920" height="1080"' . $poster('cover_youtube') . ' aria-label="Video: ' . $title . '">'
+                    . '<source src="' . risorse_e($href . '/video-orizzontale.mp4?v=' . $media['video_wide']['version']) . '" type="video/mp4">'
+                    . '<a href="' . risorse_e($href . '/video-orizzontale.mp4') . '">Scarica il video</a></video>';
+            }
         }
         $html .= '</div>';
     }

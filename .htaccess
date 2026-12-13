@@ -21,7 +21,7 @@ RewriteRule ^ https://www.welora.it/%1 [R=301,L]
 # /risorse e i post di Marketing Welora letti da admin (risorse.php, lib/risorse.php).
 RewriteRule ^risorse/?$ risorse.php [QSA,L]
 RewriteRule ^risorse/([a-z0-9]+(?:-[a-z0-9]+)*)/?$ risorse.php?view=post&slug=$1 [L]
-RewriteRule ^risorse/([a-z0-9]+(?:-[a-z0-9]+)*)/(copertina\.jpg|copertina\.png|video\.mp4)$ risorse.php?view=post&slug=$1&file=$2 [L]
+RewriteRule ^risorse/([a-z0-9]+(?:-[a-z0-9]+)*)/((?:copertina|copertina-verticale|copertina-larga)\.(?:jpg|png)|video\.mp4|video-orizzontale\.mp4)$ risorse.php?view=post&slug=$1&file=$2 [L]
 RewriteRule ^sitemap\.xml$ risorse.php?view=sitemap [L]
 RewriteRule ^(academy|guide)/?$ editorial-public.php?view=$1 [L]
 RewriteCond %{REQUEST_FILENAME}.html !-f
