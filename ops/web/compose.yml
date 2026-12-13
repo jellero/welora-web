@@ -13,6 +13,9 @@ services:
         required: false
     volumes:
       - ${WEB_ROOT:-/opt/welora/web}:/srv/web:ro
+      # Cache di /risorse: feed dei post, copertine e video scaricati da admin (lib/risorse.php).
+      # Cartella di www-data: install -d -o 33 -g 33 -m 700 /opt/welora/web-cache
+      - ${WEB_CACHE:-/opt/welora/web-cache}:/var/cache/welora-web
     read_only: true
     tmpfs:
       - /tmp

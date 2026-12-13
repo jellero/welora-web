@@ -120,6 +120,8 @@ I mockup rappresentano l'esperienza di prodotto e possono includere flussi targe
 
 Sezione editoriale statica integrata nel sito, con hub `/risorse`, percorso `/academy/` e guide `/guide/`. Vedi [EDITORIAL.md](EDITORIAL.md) per routing, integrazione con welora-social e criteri di pubblicazione.
 
+I post di Marketing Welora (scritti e approvati in admin.welora.it) escono in `/risorse` e `/risorse/{post}`: li legge `risorse.php` da admin. Vedi [docs/RISORSE.md](docs/RISORSE.md).
+
 ## Modalità di pagamento del canone (26/11/2026)
 
 Listino mensile invariato; annuale anticipato con sconto 15% anche ai rinnovi, non cumulabile con l’accesso anticipato del 20% sui primi sei mesi di pagamento mensile riservato alle strutture selezionate. Costi dei provider esterni a consumo esclusi. Dettagli e prezzi in [MARKET_AND_PRICING.md](MARKET_AND_PRICING.md). Il sito presenta l’offerta; l’attivazione della fatturazione annuale e le condizioni contrattuali richiedono verifica nel prodotto.

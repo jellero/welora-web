@@ -6,6 +6,9 @@ cd "$(dirname "$0")/.."
 
 root="$(mktemp -d)"
 chmod 755 "$root"   # Apache (www-data) deve poter entrare, come in /opt/welora/web
+cache="$(mktemp -d)"
+chmod 777 "$cache"   # cache di /risorse, scritta da www-data come /opt/welora/web-cache
+export WEB_CACHE="$cache"
 sha="$(git rev-parse HEAD)"
 mkdir -p "$root/releases/$sha"
 git archive HEAD | tar -x -C "$root/releases/$sha"
@@ -64,5 +67,18 @@ case "$code" in 303|422) echo "ok   modulo contatti risponde ($code)" ;; *) echo
 # Backoffice editoriale spento senza configurazione.
 code="$(get www.welora.it /editorial-admin.php | cut -d' ' -f1)"
 case "$code" in 401|503) echo "ok   backoffice editoriale chiuso ($code)" ;; *) echo "NO   backoffice editoriale: $code"; fail=1 ;; esac
+
+# /risorse senza admin (qui non c'è): resta la pagina fissa, i post rispondono 404, anche sull'anteprima.
+anteprima=(-H 'X-Forwarded-Host: anteprima.welora.it')
+expect "/risorse sull'anteprima senza admin" "200" "$(get www.welora.it /risorse "${anteprima[@]}" | cut -d' ' -f1)"
+expect "/risorse/ con la barra" "200" "$(get www.welora.it /risorse/ | cut -d' ' -f1)"
+expect "post su www spento" "404" "$(get www.welora.it /risorse/un-post | cut -d' ' -f1)"
+expect "post sconosciuto sull'anteprima" "404" "$(get www.welora.it /risorse/un-post "${anteprima[@]}" | cut -d' ' -f1)"
+expect "video sconosciuto" "404" "$(get www.welora.it /risorse/un-post/video.mp4 "${anteprima[@]}" | cut -d' ' -f1)"
+expect "sitemap sull'anteprima" "200" "$(get www.welora.it /sitemap.xml "${anteprima[@]}" | cut -d' ' -f1)"
+body="$(docker exec "$container" curl -s -H 'Host: www.welora.it' http://localhost/risorse)"
+case "$body" in *"Tre percorsi, un solo punto di riferimento."*) echo "ok   /risorse mostra la pagina fissa" ;; *) echo "NO   /risorse senza la pagina fissa"; fail=1 ;; esac
+sitemap="$(docker exec "$container" curl -s -H 'Host: www.welora.it' http://localhost/sitemap.xml)"
+case "$sitemap" in *"<loc>https://www.welora.it/</loc>"*"</urlset>"*) echo "ok   sitemap completa" ;; *) echo "NO   sitemap"; fail=1 ;; esac
 
 exit "$fail"
