@@ -1,46 +1,110 @@
 <!doctype html>
 <html lang="it">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Sicurezza — Welora</title>
-  <meta name="description" content="Sicurezza Welora: dati separati per struttura, accessi su misura per ogni reparto, secondo fattore e passkey, storico delle operazioni, backup e monitoraggio inclusi.">
-  <meta name="theme-color" content="#0b1220"><link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261115-2"><link rel="stylesheet" href="blue-theme.css"><link rel="stylesheet" href="internal.css?v=20261115-2"><link rel="stylesheet" href="consent.css"><link rel="stylesheet" href="nav-flat.css?v=20261126-1"><link rel="stylesheet" href="calm.css?v=20261117-c4">
-  <script src="consent.js?v=20261115-1" defer></script><script src="internal.js?v=20261126-1" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sicurezza e privacy dei dati in Welora: backup, accessi e GDPR — Welora</title>
+  <meta name="description" content="Come Welora protegge i dati della tua struttura e dei tuoi ospiti: copie di sicurezza giornaliere cifrate e provate ogni settimana, accesso a due fattori, permessi per ruolo, registro delle attività, strumenti GDPR e assistenza.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://www.welora.it/sicurezza">
-  <meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="Welora">
-  <meta property="og:url" content="https://www.welora.it/sicurezza"><meta property="og:title" content="Sicurezza — Welora"><meta property="og:description" content="Sicurezza Welora: dati separati per struttura, accessi su misura per ogni reparto, secondo fattore e passkey, storico delle operazioni, backup e monitoraggio inclusi.">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=20261115-2">
+  <link rel="stylesheet" href="/blue-theme.css">
+  <link rel="stylesheet" href="/internal.css?v=20261115-2">
+  <link rel="stylesheet" href="/consent.css">
+  <link rel="stylesheet" href="/nav-flat.css?v=20261126-1">
+  <link rel="stylesheet" href="/calm.css?v=20261117-c4">
+  <link rel="stylesheet" href="/editorial.css?v=20261214-1">
+  <script src="/consent.js?v=20261115-1" defer></script>
+  <script src="/internal.js?v=20261126-1" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Welora">
+  <meta property="og:url" content="https://www.welora.it/sicurezza">
+  <meta property="og:title" content="Sicurezza e privacy dei dati in Welora: backup, accessi e GDPR — Welora">
+  <meta property="og:description" content="Come Welora protegge i dati della tua struttura e dei tuoi ospiti: copie di sicurezza giornaliere cifrate e provate ogni settimana, accesso a due fattori, permessi per ruolo, registro delle attività, strumenti GDPR e assistenza.">
   <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.welora.it/"},{"@type":"ListItem","position":2,"name":"Sicurezza e privacy","item":"https://www.welora.it/sicurezza"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Welora fa le copie di sicurezza dei dati?","acceptedAnswer":{"@type":"Answer","text":"Sì: una copia completa ogni notte, una copia cifrata fuori dal server ogni giorno e una prova di ripristino ogni settimana."}},{"@type":"Question","name":"Posso attivare l'accesso a due fattori?","acceptedAnswer":{"@type":"Answer","text":"Sì. Ogni utente può attivare il codice via email, i codici di recupero e le passkey, e togliere da remoto i dispositivi riconosciuti."}},{"@type":"Question","name":"Chi fa le pulizie vede i dati degli ospiti?","acceptedAnswer":{"@type":"Answer","text":"No, se non gli dai quel permesso. I ruoli sono su misura: ognuno vede solo quello che gli serve."}},{"@type":"Question","name":"Welora conserva i numeri delle carte di credito?","acceptedAnswer":{"@type":"Answer","text":"No. I pagamenti con carta passano da un fornitore di pagamento certificato."}},{"@type":"Question","name":"Chi è il titolare del trattamento dei dati degli ospiti?","acceptedAnswer":{"@type":"Answer","text":"La struttura. Welora fornisce informativa a versioni, tempi di conservazione e registro dei trattamenti, ma la valutazione finale spetta a te."}}]}</script>
 </head>
-<body class="internal-page">
+<body class="internal-page editorial-page">
 <a class="skip-link" href="#main">Vai al contenuto</a>
-<header class="site-header" data-header><div class="container header-inner"><a class="logo" href="./"><span class="logo-mark">W</span><span>Welora</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-menu-toggle><span></span><span></span><span></span><span class="sr-only">Apri menu</span></button><nav id="main-nav" class="main-nav" aria-label="Navigazione principale" data-menu><a href="prodotto">Prodotto</a><a href="soluzioni">Soluzioni</a><a href="digital-receptionist">Reception virtuale</a><a href="integrazioni">Integrazioni</a><a href="sicurezza" aria-current="page">Sicurezza</a><a href="/risorse">Guide e risorse</a><a href="azienda">Azienda</a><a href="contatti">Contatti</a></nav><a class="button button-small header-cta" href="./#demo">Richiedi una demo</a></div></header>
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="logo" href="/" aria-label="Welora home"><span class="logo-mark">W</span><span>Welora</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-menu-toggle><span></span><span></span><span></span><span class="sr-only">Apri menu</span></button>
+    <nav id="main-nav" class="main-nav" aria-label="Navigazione principale" data-menu>
+      <a href="/prodotto">Prodotto</a><a href="/soluzioni">Soluzioni</a><a href="/digital-receptionist">Reception virtuale</a><a href="/integrazioni">Integrazioni</a><a href="/servizi-siti-web">Siti web</a><a href="/sicurezza" aria-current="page">Sicurezza</a><a href="/risorse">Guide e risorse</a><a href="/azienda">Azienda</a><a href="/contatti">Contatti</a>
+    </nav>
+    <a class="button button-small header-cta" href="/#demo">Richiedi una demo</a>
+  </div>
+</header>
 <main id="main">
-  <section class="page-hero"><div class="container"><div class="eyebrow light"><span></span>Sicurezza</div><h1>I dati della tua struttura, protetti e solo tuoi.</h1><p>Ogni struttura vede solo i propri dati, ogni persona solo ciò che le serve per lavorare, e ogni operazione importante resta registrata.</p><div class="hero-links"><a class="button" href="contatti">Contattaci</a><a href="privacy">Privacy</a></div></div></section>
+  <nav class="container editorial-breadcrumb" aria-label="Percorso di navigazione"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Sicurezza e privacy</span></nav>
+<section class="page-hero editorial-hero"><div class="container"><div class="eyebrow">Sicurezza e privacy</div><h1>Sicurezza e privacy: dove stanno i dati e chi li può vedere.</h1><p>Dentro un gestionale ci sono documenti degli ospiti, incassi e dati del personale. Qui spieghiamo, senza giri di parole, come li proteggiamo, cosa puoi controllare tu e cosa invece resta una tua responsabilità.</p></div></section>
+<section class="page-section editorial-section"><div class="container editorial-article-layout"><article class="editorial-article"><p class="editorial-meta">A cura di Welora · Aggiornata il 14 dicembre 2026</p>
+<h2 id="dati">Dove stanno i dati</h2>
+<ul>
+<li><strong>Server gestiti da noi.</strong> I dati stanno sui server di produzione di Welora, che gestiamo direttamente. Tutte le pagine passano solo in HTTPS.</li>
+<li><strong>Ogni struttura nel suo spazio.</strong> Ogni operazione resta dentro la struttura su cui stai lavorando: nessun utente vede o modifica i dati di un'altra. Anche se hai un gruppo di strutture, la vista d'insieme non allarga mai i permessi di nessuno.</li>
+<li><strong>Chiavi e password mai in chiaro.</strong> Le credenziali di canali, pagamenti e dispositivi sono cifrate. Password e codici non finiscono nei registri.</li>
+<li><strong>Le carte non passano da Welora.</strong> I pagamenti con carta li gestisce un fornitore di pagamento certificato: Welora non conserva numeri di carta né codici di sicurezza.</li>
+</ul>
 
-  <section class="page-section"><div class="container"><div class="section-intro"><div class="eyebrow"><span></span>Come proteggiamo i tuoi dati</div><h2>Chi entra, cosa vede, cosa ha fatto.</h2><p>Tre regole semplici, applicate a ogni pagina e a ogni operazione.</p></div><div class="card-grid">
-    <article class="card"><span class="kicker">Separazione</span><h3>Dati separati per struttura</h3><p>Ogni struttura lavora in uno spazio separato: nessun utente può vedere o modificare i dati di un'altra.</p></article>
-    <article class="card"><span class="kicker">Accessi</span><h3>Ognuno vede ciò che gli serve</h3><p>Reception, pulizie, amministrazione e manutenzione hanno accessi su misura. L'addetto pulizie, per esempio, non vede ospiti né incassi.</p></article>
-    <article class="card"><span class="kicker">Storico</span><h3>Ogni modifica ha un autore</h3><p>Prenotazioni, conti, prezzi e utenti: le modifiche restano registrate con chi, quando e cosa.</p></article>
-  </div></div></section>
+<h2 id="copie">Copie di sicurezza</h2>
+<ul>
+<li><strong>Ogni notte</strong> una copia completa: database, documenti caricati e configurazione, con un controllo che verifica che i file non siano rovinati.</li>
+<li><strong>Ogni giorno</strong> una seconda copia va fuori dal server di produzione, <strong>cifrata</strong>. Dopo l'invio la rileggiamo e la confrontiamo con l'originale. La chiave per aprirla non sta sul server.</li>
+<li><strong>Ogni settimana</strong> proviamo davvero a ripristinare una copia su un database separato: una copia che non si sa ripristinare non serve a niente.</li>
+<li><strong>Prima di ogni aggiornamento</strong> che cambia il database facciamo una copia e controlliamo che sia buona.</li>
+</ul>
+<p>Detto onestamente: nessun sistema garantisce di non perdere mai nemmeno un minuto di lavoro. In caso di guasto grave si torna all'ultima copia buona. Intanto la <a href="/digital-receptionist#da-remoto">reception di emergenza</a> tiene aperti arrivi, partenze, check-in e check-out.</p>
 
-  <section class="page-section soft"><div class="container"><div class="section-intro"><div class="eyebrow"><span></span>Protezioni attive</div><h2>Più livelli di protezione, sempre accesi.</h2><p>Ogni protezione è verificata da test automatici a ogni aggiornamento del prodotto.</p></div><table class="feature-table"><thead><tr><th>Protezione</th><th>Cosa fa</th><th>Stato</th></tr></thead><tbody>
-    <tr><td>Accesso sicuro</td><td>Password, secondo fattore via email, passkey e dispositivi riconosciuti, con disconnessione da remoto.</td><td><span class="status live">Attivo</span></td></tr>
-    <tr><td>Permessi</td><td>Ogni pagina e ogni azione sono protette dal ruolo e dai permessi assegnati in struttura.</td><td><span class="status live">Attivo</span></td></tr>
-    <tr><td>Separazione dei dati</td><td>Ogni operazione resta dentro la struttura su cui stai lavorando.</td><td><span class="status live">Attivo</span></td></tr>
-    <tr><td>Protezione dei moduli</td><td>Controlli sui dati inseriti e protezione dagli invii falsificati.</td><td><span class="status live">Attivo</span></td></tr>
-    <tr><td>Registro attività</td><td>Storico delle operazioni rilevanti in tutti i moduli.</td><td><span class="status live">Attivo</span></td></tr>
-    <tr><td>Credenziali dei provider</td><td>Chiavi di pagamenti, canali e dispositivi cifrate e mai visibili in chiaro.</td><td><span class="status live">Attivo</span></td></tr>
-  </tbody></table></div></section>
+<h2 id="accesso">Accesso e due fattori</h2>
+<ul>
+<li><strong>Secondo fattore:</strong> oltre alla password, un codice di 8 cifre via email, con codici di recupero da usare una volta sola.</li>
+<li><strong>Passkey:</strong> si entra con l'impronta, il volto o il PIN del dispositivo, senza digitare la password.</li>
+<li><strong>Dispositivi riconosciuti:</strong> puoi vedere i dispositivi accreditati e toglierli da remoto, per esempio se un telefono viene perso.</li>
+<li><strong>Storico della sicurezza:</strong> ogni account vede gli ultimi accessi e i cambi di sicurezza.</li>
+</ul>
+<p>Il secondo fattore lo attiva ogni utente dal suo profilo. Ti consigliamo di attivarlo almeno per chi vede incassi e documenti.</p>
 
-  <section class="page-section dark"><div class="container split"><div class="section-intro"><div class="eyebrow light"><span></span>Operazioni delicate</div><h2>Quando qualcosa non torna, Welora si ferma.</h2><p>Su pagamenti, identità, fatture e adempimenti Welora non procede per supposizione: se manca un dato o una configurazione, l'operazione si blocca e ti dice cosa completare.</p></div><div class="card-grid two">
-    <article class="card"><h3>Backup e ripristino</h3><p>Backup automatici di dati, documenti e configurazioni, con ripristino verificato.</p></article>
-    <article class="card"><h3>Monitoraggio continuo</h3><p>Servizi sotto controllo 24 ore su 24, con avvisi automatici in caso di anomalie.</p></article>
-  </div></div></section>
+<h2 id="permessi">Permessi per ruolo</h2>
+<p>Ogni pagina e ogni azione sono protette da un permesso. I ruoli li crei su misura: la reception vede prenotazioni e ospiti, chi fa le pulizie vede le camere da sistemare ma non ospiti né incassi, l'amministrazione vede i conti. Chi lascia la struttura si disattiva con un clic, senza cancellare lo storico.</p>
 
-  <section class="page-section"><div class="container"><div class="section-intro"><div class="eyebrow"><span></span>Pagamenti con carta</div><h2>I dati delle carte non passano da Welora.</h2><p>I pagamenti con carta sono gestiti da provider di pagamento certificati: Welora non memorizza numeri di carta né codici di sicurezza.</p></div><div class="notice">Backup, monitoraggio e procedure di ripristino fanno parte del servizio, inclusi nel canone.</div></div></section>
+<h2 id="registro">Registro delle attività</h2>
+<p>Le operazioni importanti restano registrate con chi, quando e cosa: prenotazioni, conti, prezzi, utenti, adempimenti segnati come fatti, comandi ai dispositivi. Se una persona di Welora entra nella tua struttura per assistenza, le sue azioni restano registrate a suo nome.</p>
+
+<h2 id="ospiti">Dati degli ospiti</h2>
+<ul>
+<li><strong>Lettura del documento.</strong> Quando la reception legge un documento con il telefono, l'immagine non lascia il telefono: al server arrivano solo i dati letti, cifrati e tenuti finché il PC non li prende. Il codice QR vale 10 minuti e una sola lettura.</li>
+<li><strong>Solo quello che serve.</strong> Per i familiari non serve il documento: bastano i dati che chiede Alloggiati Web.</li>
+<li><strong>Area ospite.</strong> Il link personale dell'ospite vale fino al giorno dopo la partenza; il wifi si vede solo durante il soggiorno.</li>
+</ul>
+
+<h2 id="gdpr">GDPR: cosa fa Welora, cosa fai tu</h2>
+<p>Per i dati dei tuoi ospiti il titolare del trattamento sei tu. Welora ti dà gli strumenti:</p>
+<ul>
+<li><strong>Informativa privacy a versioni</strong>, con data e autore di ogni modifica.</li>
+<li><strong>Tempi di conservazione</strong> per tipo di dato, con cancellazione automatica dove la attivi.</li>
+<li><strong>Registro dei trattamenti</strong> proposto da Welora, da controllare e scaricare in CSV o PDF.</li>
+<li><strong>Consensi marketing</strong> registrati per ogni cliente, con lo STOP rispettato anche su WhatsApp.</li>
+</ul>
+<p>Il registro proposto non sostituisce la tua valutazione o quella del tuo consulente privacy. Sui documenti degli ospiti il Garante ha dato indicazioni precise nel 2026: le trovi nella guida check-in online e privacy.</p>
+
+<h2 id="assistenza">Assistenza e segnalazioni</h2>
+<ul>
+<li><strong>Assistenza in italiano</strong> dalla pagina «Assistenza» dentro Welora. Non scriverci mai password nei messaggi: non te le chiederemo.</li>
+<li><strong>Domande su privacy e sicurezza:</strong> dalla pagina <a href="/contatti?reason=privacy">contatti</a>, motivo «Privacy o amministrazione».</li>
+<li><strong>Hai trovato un problema di sicurezza?</strong> Scrivici dalla pagina <a href="/contatti?reason=security">contatti</a>, motivo «Segnalazione di sicurezza». La trattiamo in modo riservato.</li>
+</ul>
+<h2 id="domande">Domande frequenti</h2><div class="editorial-faq"><details><summary>Welora fa le copie di sicurezza dei dati?</summary><div><p>Sì: una copia completa ogni notte, una copia cifrata fuori dal server ogni giorno e una prova di ripristino ogni settimana.</p></div></details><details><summary>Posso attivare l&#x27;accesso a due fattori?</summary><div><p>Sì. Ogni utente può attivare il codice via email, i codici di recupero e le passkey, e togliere da remoto i dispositivi riconosciuti.</p></div></details><details><summary>Chi fa le pulizie vede i dati degli ospiti?</summary><div><p>No, se non gli dai quel permesso. I ruoli sono su misura: ognuno vede solo quello che gli serve.</p></div></details><details><summary>Welora conserva i numeri delle carte di credito?</summary><div><p>No. I pagamenti con carta passano da un fornitore di pagamento certificato.</p></div></details><details><summary>Chi è il titolare del trattamento dei dati degli ospiti?</summary><div><p>La struttura. Welora fornisce informativa a versioni, tempi di conservazione e registro dei trattamenti, ma la valutazione finale spetta a te.</p></div></details></div>
+</article><aside class="card editorial-aside"><h2>In questa pagina</h2><nav aria-label="Indice"><a href="#dati">Dove stanno i dati</a><a href="#copie">Copie di sicurezza</a><a href="#accesso">Accesso e due fattori</a><a href="#permessi">Permessi per ruolo</a><a href="#registro">Registro delle attività</a><a href="#ospiti">Dati degli ospiti</a><a href="#gdpr">GDPR: cosa fa Welora, cosa fai tu</a><a href="#assistenza">Assistenza e segnalazioni</a><a href="#domande">Domande frequenti</a></nav><hr><h2>Leggi anche</h2><nav aria-label="Pagine collegate"><a class="editorial-link" href="/digital-receptionist">Reception virtuale</a><a class="editorial-link" href="/privacy">Informativa privacy del sito</a></nav></aside></div></section>
+<section class="page-section editorial-section"><div class="container editorial-follow"><div><h2>Hai domande su sicurezza e privacy?</h2><p>Ti rispondiamo noi, anche con il tuo consulente privacy in chiamata.</p></div><div class="hero-links"><a class="button" href="/contatti?reason=privacy">Scrivici</a><a class="button button-ghost" href="/#demo">Richiedi la demo</a></div></div></section>
 </main>
-<footer class="internal-footer"><div class="container"><div class="internal-footer-grid"><div><a class="logo" href="./"><span class="logo-mark">W</span><span>Welora</span></a><p>Il gestionale per hotel, B&amp;B e affitti brevi: ospitalità, servizi, pagamenti, fiscalità e automazioni, dalla singola struttura al multi-sede.</p></div><div><h4>Prodotto</h4><a href="prodotto">Panoramica</a><a href="channel-manager">Channel manager</a><a href="check-in-online">Check-in online e Alloggiati</a><a href="pos-tap-to-pay">POS Tap to Pay</a><a href="digital-receptionist">Reception virtuale</a><a href="./#prezzi">Prezzi</a></div><div><h4>Per chi</h4><a href="gestionale-hotel">Gestionale hotel</a><a href="gestionale-bb">Gestionale B&amp;B</a><a href="software-affitti-brevi">Software affitti brevi</a><a href="soluzioni">Soluzioni</a></div><div><h4>Welora</h4><a href="/risorse">Guide e risorse</a><a href="/academy/">Welora Academy</a><a href="/guide/">Guide all’ospitalità</a><a href="integrazioni">Integrazioni</a><a href="sicurezza">Sicurezza</a><a href="azienda">Azienda</a><a href="contatti">Contatti</a><a href="https://www.facebook.com/welorahospitality" target="_blank" rel="noopener">Facebook</a></div><div><h4>Legale</h4><a href="privacy">Privacy</a><a href="cookies">Cookie</a><a href="#" data-cookie-settings>Preferenze cookie</a></div></div><div class="internal-footer-bottom"><span>© <span data-year></span> Welora</span><span>Welora è un prodotto di <a href="https://www.jdevpro.it/" target="_blank" rel="noopener">JDevPro</a> · Lancio 15 febbraio 2027.</span></div></div></footer>
-</body></html>
+<footer class="internal-footer"><div class="container"><div class="internal-footer-grid"><div><a class="logo" href="/"><span class="logo-mark">W</span><span>Welora</span></a><p>Il gestionale per hotel, B&amp;B e affitti brevi: ospitalità, servizi, pagamenti, fiscalità e automazioni, dalla singola struttura al multi-sede.</p></div><div><h4>Prodotto</h4><a href="/prodotto">Panoramica</a><a href="/channel-manager">Channel manager</a><a href="/check-in-online">Check-in online e Alloggiati</a><a href="/pos-tap-to-pay">POS Tap to Pay</a><a href="/digital-receptionist">Reception virtuale</a><a href="/#prezzi">Prezzi</a></div><div><h4>Per chi</h4><a href="/gestionale-hotel">Gestionale hotel</a><a href="/gestionale-bb">Gestionale B&amp;B</a><a href="/software-affitti-brevi">Software affitti brevi</a><a href="/soluzioni">Soluzioni</a></div><div><h4>Welora</h4><a href="/risorse">Guide e risorse</a><a href="/academy/">Welora Academy</a><a href="/manuale/">Manuale utente</a><a href="/guide/">Guide all’ospitalità</a><a href="/integrazioni">Integrazioni</a><a href="/sicurezza">Sicurezza e privacy</a><a href="/azienda">Azienda</a><a href="/contatti">Contatti</a><a href="https://www.facebook.com/welorahospitality" target="_blank" rel="noopener">Facebook</a></div><div><h4>Legale</h4><a href="/privacy">Privacy</a><a href="/cookies">Cookie</a><a href="#" data-cookie-settings>Preferenze cookie</a></div></div><div class="internal-footer-bottom"><span>© <span data-year></span> Welora</span><span>Welora è un prodotto di <a href="https://www.jdevpro.it/" target="_blank" rel="noopener">JDevPro</a> · Lancio 15 febbraio 2027.</span></div></div></footer>
+</body>
+</html>
