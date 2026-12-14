@@ -64,6 +64,18 @@ code="$(get www.welora.it /contact-general.php -X POST -d 'x=1' | cut -d' ' -f1)
 # Il modulo rimanda (303) i browser senza JavaScript, risponde 422 a chi chiede JSON: tutti e due vogliono dire PHP attivo.
 case "$code" in 303|422) echo "ok   modulo contatti risponde ($code)" ;; *) echo "NO   modulo contatti: $code"; fail=1 ;; esac
 
+# Newsletter e disiscrizione: pagine con il pulsante, niente admin qui (risponde «non riuscito»).
+token=0123456789abcdef0123456789abcdef0123456789abcdef
+expect "/newsletter" "200" "$(get www.welora.it /newsletter | cut -d' ' -f1)"
+expect "/newsletter iscrizione incompleta" "422" "$(get www.welora.it /newsletter -X POST -d 'email=x' | cut -d' ' -f1)"
+expect "conferma senza token" "404" "$(get www.welora.it /newsletter/conferma | cut -d' ' -f1)"
+expect "conferma: pagina con il pulsante" "200" "$(get www.welora.it "/newsletter/conferma?t=$token" | cut -d' ' -f1)"
+expect "disiscrizione senza token" "404" "$(get www.welora.it /disiscrizione | cut -d' ' -f1)"
+expect "disiscrizione: pagina con il pulsante" "200" "$(get www.welora.it "/disiscrizione?t=$token" | cut -d' ' -f1)"
+expect "disiscrizione dal programma di posta senza admin" "503" "$(get www.welora.it "/disiscrizione?t=$token" -X POST -d 'List-Unsubscribe=One-Click' | cut -d' ' -f1)"
+code="$(get www.welora.it /lib/newsletter.php | cut -d' ' -f1)"
+case "$code" in 403|404) echo "ok   nascosto /lib/newsletter.php ($code)" ;; *) echo "NO   /lib/newsletter.php visibile ($code)"; fail=1 ;; esac
+
 # Backoffice editoriale spento senza configurazione.
 code="$(get www.welora.it /editorial-admin.php | cut -d' ' -f1)"
 case "$code" in 401|503) echo "ok   backoffice editoriale chiuso ($code)" ;; *) echo "NO   backoffice editoriale: $code"; fail=1 ;; esac
@@ -78,6 +90,7 @@ expect "video sconosciuto" "404" "$(get www.welora.it /risorse/un-post/video.mp4
 expect "sitemap sull'anteprima" "200" "$(get www.welora.it /sitemap.xml "${anteprima[@]}" | cut -d' ' -f1)"
 body="$(docker exec "$container" curl -s -H 'Host: www.welora.it' http://localhost/risorse)"
 case "$body" in *"Tre percorsi, un solo punto di riferimento."*) echo "ok   /risorse mostra la pagina fissa" ;; *) echo "NO   /risorse senza la pagina fissa"; fail=1 ;; esac
+case "$body" in *"data-newsletter-form"*) echo "ok   /risorse con il riquadro della newsletter" ;; *) echo "NO   /risorse senza newsletter"; fail=1 ;; esac
 sitemap="$(docker exec "$container" curl -s -H 'Host: www.welora.it' http://localhost/sitemap.xml)"
 case "$sitemap" in *"<loc>https://www.welora.it/</loc>"*"</urlset>"*) echo "ok   sitemap completa" ;; *) echo "NO   sitemap"; fail=1 ;; esac
 
