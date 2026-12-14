@@ -80,3 +80,4 @@ Guide indipendenti dal gestionale, con fonti ufficiali in fondo a ogni pagina.
 - [WhatsApp e Telegram con gli ospiti: come usarli senza perdere messaggi](https://www.welora.it/guide/whatsapp-telegram-ospiti)
 - [Reception virtuale](https://www.welora.it/digital-receptionist)
 - [Sicurezza e privacy](https://www.welora.it/sicurezza)
+- [Programma di segnalazione per commercialisti, consulenti e web agency](https://www.welora.it/segnalatori)
