@@ -1,6 +1,6 @@
 # Welora
 
-> Welora è un gestionale alberghiero (PMS) in cloud, italiano, per hotel, B&B, affittacamere, case vacanza e affitti brevi, dalla singola struttura al multi-sede. Riunisce, con piani da €29/mese + IVA, PMS, channel manager, booking engine, check-in online con Alloggiati Web, pagamenti e POS Tap to Pay dal telefono, fatturazione elettronica e corrispettivi, pulizie, cassa, contabilità e automazioni. Lancio commerciale: 15 febbraio 2027. Sviluppato a Tolmezzo (UD), Friuli Venezia Giulia.
+> Welora è un gestionale alberghiero (PMS) in cloud, italiano, per hotel, B&B, affittacamere, case vacanza e affitti brevi, dalla singola struttura al multi-sede. Riunisce, con piani da €29/mese + IVA, PMS, channel manager, booking engine, check-in online con Alloggiati Web, pagamenti e POS Tap to Pay dal telefono, fatturazione elettronica, pulizie, cassa, contabilità e automazioni. Lancio commerciale: 15 febbraio 2027. Sviluppato a Tolmezzo (UD), Friuli Venezia Giulia.
 
 ## Prezzo
 
@@ -18,14 +18,14 @@
 - PMS e planning: camere, unità, tariffe, restrizioni, prenotazioni singole e di gruppo, prezzi per occupazione e bambini, promozioni.
 - Channel manager: Booking.com, Airbnb, Expedia, VRBO, Agoda, Trip.com e oltre 100 portali sullo stesso inventario; prenotazioni, modifiche e cancellazioni automatiche, prezzi e disponibilità sincronizzati.
 - Booking engine per il sito della struttura (anche WordPress), senza commissioni.
-- Check-in online: dati di tutti gli occupanti e verifica d'identità prima dell'arrivo; schedine Alloggiati Web, statistiche turistiche (ISTAT e regionali, incluso WebTur FVG) e tassa di soggiorno.
+- Check-in online: dati di tutti gli occupanti e verifica d'identità prima dell'arrivo; schedine Alloggiati Web, statistiche turistiche ISTAT con WebTur in Friuli Venezia Giulia (le altre regioni sono in arrivo) e tassa di soggiorno.
 - Pagamenti: caparre e saldi online, preautorizzazioni, carta a garanzia con penale di mancata presentazione, rimborsi, POS Tap to Pay su smartphone Android con NFC. Gli incassi arrivano sul conto della struttura.
-- Fiscalità: fatture elettroniche FatturaPA, note di credito, documenti commerciali e corrispettivi.
+- Fiscalità: fatture elettroniche FatturaPA, note di credito e documenti commerciali. In arrivo: invio diretto allo SdI con ricevute e scarti, scontrino elettronico e corrispettivi tramite un fornitore certificato.
 - Operatività: giornata operativa e reception, checkout guidato, registro chiavi, pulizie dal telefono per gli addetti, manutenzione, oggetti smarriti.
 - Cassa e contabilità: casse con chiusura turno, prima nota in partita doppia, scadenziario, export per il commercialista.
 - Hotel: mezza pensione e preparazioni della ristorazione, agenzie e convenzioni, gruppi ed eventi, ruoli per reparto.
 - Servizi ed extra: catalogo extra e supplementi, agenda per spa e trattamenti con professionisti e risorse, vendite anche senza camera.
-- Messaggi email e WhatsApp dal numero della struttura; domotica (termostati e serrature) collegata al soggiorno.
+- Messaggi email e WhatsApp dal numero della struttura; domotica (termostati KNX e Tuya) collegata al soggiorno: camera pronta per l'arrivo e, con KNX, temperatura impostata al check-in e al check-out.
 - Multi-struttura: dati separati per sede, ruoli, permessi, audit e visione centrale.
 - Import dei dati da altri gestionali (CSV/Excel), API e webhook.
 
@@ -45,7 +45,7 @@
 
 
 ## Funzionalità aggiuntive Welora
-Revenue Management automatico (RMS), prezzi dinamici basati su domanda e mercato, KPI ADR/RevPAR e occupazione, preventivi commerciali con scadenza e conversione in prenotazione, Google Hotel Ads e metasearch tramite integrazioni abilitate, richieste e gestione recensioni, CRM con campagne e fidelizzazione, magazzino/scorte/giacenze, domotica KNX tramite impianti e interfacce compatibili.
+Suggerimenti di prezzo applicabili con un clic (i prezzi dinamici automatici sono in arrivo), report con occupazione, ADR e RevPAR, preventivi commerciali con scadenza e conversione in prenotazione, richiesta di recensione e pareri degli ospiti (NPS), CRM con campagne e fidelizzazione, magazzino/scorte/giacenze, domotica KNX tramite impianti e interfacce compatibili.
 
 ## Servizio siti web
 Realizzazione di siti web per hotel, B&B e strutture ricettive a partire da 500 € una tantum, su preventivo. Servizio separato dal canone Welora. Dettagli: https://www.welora.it/servizi-siti-web
