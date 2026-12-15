@@ -468,7 +468,11 @@ function risorse_post_main(array $post, array $posts, string $root): string
         $html .= '</div>';
     }
     $html .= risorse_body((string) ($post['body'] ?? ''));
-    $sources = is_array($post['sources'] ?? null) ? $post['sources'] : [];
+    // Sul sito solo le fonti esterne con il link: una riga senza link è una nota interna e resta in admin.
+    $sources = array_values(array_filter(
+        is_array($post['sources'] ?? null) ? $post['sources'] : [],
+        static fn ($source): bool => is_array($source) && is_string($source['url'] ?? null) && str_starts_with($source['url'], 'https://'),
+    ));
     if ($sources !== []) {
         $html .= '<h2>Fonti</h2><ul class="risorse-sources">';
         foreach ($sources as $source) {
@@ -481,7 +485,7 @@ function risorse_post_main(array $post, array $posts, string $root): string
         }
         $html .= '</ul>';
     }
-    if (is_string($post['sources_checked_on'] ?? null) && strtotime($post['sources_checked_on']) !== false) {
+    if ($sources !== [] && is_string($post['sources_checked_on'] ?? null) && strtotime($post['sources_checked_on']) !== false) {
         $html .= '<p class="risorse-meta">Fonti verificate il ' . risorse_e(risorse_date($post['sources_checked_on'] . 'T12:00:00+01:00')) . '.</p>';
     }
     $html .= '</article><aside class="card editorial-aside risorse-aside">';
@@ -492,13 +496,13 @@ function risorse_post_main(array $post, array $posts, string $root): string
     $u = rawurlencode($url);
     $t = rawurlencode((string) $post['title']);
     $html .= '<h2>Condividi</h2><nav class="risorse-share" aria-label="Condividi">'
-        . '<a href="https://www.facebook.com/sharer/sharer.php?u=' . $u . '" rel="noopener noreferrer" target="_blank">Facebook</a>'
-        . '<a href="https://wa.me/?text=' . $t . '%20' . $u . '" rel="noopener noreferrer" target="_blank">WhatsApp</a>'
-        . '<a href="https://www.linkedin.com/sharing/share-offsite/?url=' . $u . '" rel="noopener noreferrer" target="_blank">LinkedIn</a>'
-        . '<a href="https://x.com/intent/post?url=' . $u . '&amp;text=' . $t . '" rel="noopener noreferrer" target="_blank">X</a>'
+        . '<a class="risorse-share-fb" href="https://www.facebook.com/sharer/sharer.php?u=' . $u . '" rel="noopener noreferrer" target="_blank" aria-label="Condividi su Facebook" title="Condividi su Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z"/></svg></a>'
+        . '<a class="risorse-share-wa" href="https://wa.me/?text=' . $t . '%20' . $u . '" rel="noopener noreferrer" target="_blank" aria-label="Condividi su WhatsApp" title="Condividi su WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg></a>'
+        . '<a class="risorse-share-li" href="https://www.linkedin.com/sharing/share-offsite/?url=' . $u . '" rel="noopener noreferrer" target="_blank" aria-label="Condividi su LinkedIn" title="Condividi su LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5z"/></svg></a>'
+        . '<a class="risorse-share-x" href="https://x.com/intent/post?url=' . $u . '&amp;text=' . $t . '" rel="noopener noreferrer" target="_blank" aria-label="Condividi su X" title="Condividi su X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>'
         . '</nav>';
     if (is_string($post['youtube_url'] ?? null) && preg_match('~^https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]+$~', $post['youtube_url']) === 1) {
-        $html .= '<hr><a href="' . risorse_e($post['youtube_url']) . '" rel="noopener noreferrer" target="_blank">Guarda su YouTube</a>';
+        $html .= '<hr><a class="risorse-youtube" href="' . risorse_e($post['youtube_url']) . '" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>Guarda su YouTube</a>';
     }
     $related = array_slice(array_values(array_filter($posts, static fn (array $p): bool => $p['slug'] !== $post['slug'] && (string) ($p['topic'] ?? '') === (string) ($post['topic'] ?? ''))), 0, 3);
     if ($related !== []) {
