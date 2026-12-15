@@ -91,3 +91,5 @@ body.internal-page{background:#fff;color:var(--text)}
 #progetto-socchieve .card{display:flex;flex-direction:column}
 #progetto-socchieve .card p:last-child{margin-top:auto;padding-top:20px}
 #integrazione-welora .callout .plain-list{margin:12px 0 24px}
+
+.footer-social{display:inline-flex;gap:14px;align-items:center}.footer-social a{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.8);transition:background .2s,color .2s}.footer-social a:hover{background:var(--brand);border-color:var(--brand);color:#fff}
