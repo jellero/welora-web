@@ -82,6 +82,10 @@ if ($message === '' || strlen($message) > 8000) {
 if (!$privacy) {
     finish(false, 'È necessario leggere l’informativa privacy e autorizzare il ricontatto richiesto.', 422);
 }
+// Richiesta demo dalla home: servono anche telefono e tipo di struttura.
+if (($_POST['source'] ?? '') === 'demo-home' && ($phone === '' || $businessType === '')) {
+    finish(false, 'Inserisci telefono e tipo di struttura.', 422);
+}
 if (strlen($phone) > 160 || strlen($businessType) > 320) {
     finish(false, 'Uno o più campi superano la lunghezza consentita.', 422);
 }

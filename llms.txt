@@ -1,16 +1,20 @@
 # Welora
 
-> Welora è un gestionale alberghiero (PMS) in cloud, italiano, per hotel, B&B, affittacamere, case vacanza e affitti brevi, dalla singola struttura al multi-sede. Riunisce, con piani da €29/mese + IVA, PMS, channel manager, booking engine, check-in online con Alloggiati Web, pagamenti e POS Tap to Pay dal telefono, fatturazione elettronica, pulizie, cassa, contabilità e automazioni. Lancio commerciale: 15 febbraio 2027. Sviluppato a Tolmezzo (UD), Friuli Venezia Giulia.
+> Welora è un gestionale alberghiero (PMS) in cloud, italiano, per hotel, B&B, affittacamere, case vacanza e affitti brevi, dalla singola struttura al multi-sede. Riunisce, con piani da 29 €/mese + IVA, PMS, channel manager, booking engine, check-in online con Alloggiati Web, pagamenti e POS Tap to Pay dal telefono, fatturazione elettronica, pulizie, cassa, contabilità e automazioni. Lancio commerciale: 15 febbraio 2027. Sviluppato a Tolmezzo (UD), Friuli Venezia Giulia.
 
 ## Prezzo
 
-- Welora Light: 29 €/mese + IVA, da 1 a 3 camere o unità, 1 canale OTA incluso.
-- Welora Completo: 44 €/mese + IVA, fino a 8 camere o unità, 2 canali OTA inclusi (da confermare in sottoscrizione).
+- Welora Light: 29 €/mese + IVA, da 1 a 5 camere o unità, 3 utenti inclusi, 1 portale incluso (Booking.com, Airbnb…).
+- Welora Completo: 44 €/mese + IVA, fino a 8 camere o unità, 3 utenti inclusi, 2 portali inclusi (Booking.com, Airbnb…).
 - Da 9 a 15 camere: 59 €/mese; da 16 a 30 camere: 99 €/mese; oltre 30: su preventivo (funzioni del Completo).
 - Pagamento annuale anticipato: 15% di sconto sul canone Welora, anche ai rinnovi annuali, non cumulabile con altre promozioni. Light 295,80 €/anno (24,65 €/mese equivalenti), Completo 448,80 €/anno (37,40 €/mese equivalenti), fasce 9–15 unità 601,80 €/anno, 16–30 unità 1.009,80 €/anno, IVA esclusa. Oltre 30 unità su preventivo. Esclusi i costi esterni a consumo.
-- Accesso anticipato: -20% sui primi 6 canoni mensili per le strutture selezionate (Light 23,20 €/mese, Completo 35,20 €/mese). Dal settimo mese, mensile ordinario oppure annuale anticipato con il 15% di sconto sui successivi 12 mesi. Chi sceglie l’annuale subito non beneficia anche del -20%.
+- Sconto di lancio: -20% sui primi 6 canoni mensili con pagamento mensile (Light 23,20 €/mese, Completo 35,20 €/mese). Dal settimo mese, mensile ordinario oppure annuale anticipato con il 15% di sconto sui successivi 12 mesi. Chi sceglie l’annuale subito non beneficia anche del -20%.
 - Migrazione dei dati inclusa nell'attivazione per dati esportabili in CSV/Excel.
+- Nessun vincolo: con il mensile si disdice quando si vuole; con l'annuale anticipato il canone copre i 12 mesi pagati. I dati restano della struttura e vengono esportati su richiesta.
+- Attivazioni dal 15 febbraio 2027; la demo si chiede dal sito.
 - Nessuna commissione Welora sulle prenotazioni dirette e sugli incassi.
+- Digital Receptionist, servizio separato: 10 €/mese + IVA con 100 risposte libere dell'IA al mese comprese; pacchetti aggiuntivi da 100 (4,50 €), 500 (20 €) e 1.000 risposte (40 €); voce ElevenLabs +6 €/mese. Le domande frequenti (orari, wifi, prezzi) sono gratis. Telefono e chat sul sito e nel booking engine; voce multilingue (italiano, inglese, tedesco e altre).
+- Centralino Welora, modulo separato: 10 €/mese + IVA di canone fisso più 1 €/mese per interno (5 interni = 15 €, 20 interni = 30 €). Chiamate e telefoni esclusi.
 - Costi dei provider esterni separati e dichiarati prima: commissioni di pagamento, verifica d'identità a consumo, invio fiscale, commissioni OTA.
 
 ## Funzioni principali
@@ -18,14 +22,16 @@
 - PMS e planning: camere, unità, tariffe, restrizioni, prenotazioni singole e di gruppo, prezzi per occupazione e bambini, promozioni.
 - Channel manager: Booking.com, Airbnb, Expedia, VRBO, Agoda, Trip.com e oltre 100 portali sullo stesso inventario; prenotazioni, modifiche e cancellazioni automatiche, prezzi e disponibilità sincronizzati.
 - Booking engine per il sito della struttura (anche WordPress), senza commissioni.
-- Check-in online: dati di tutti gli occupanti e verifica d'identità prima dell'arrivo; schedine Alloggiati Web, statistiche turistiche ISTAT con WebTur in Friuli Venezia Giulia (le altre regioni sono in arrivo) e tassa di soggiorno.
+- Check-in online: dati di tutti gli occupanti e verifica d'identità prima dell'arrivo; schedine Alloggiati Web, statistiche turistiche ISTAT inviate alla piattaforma della Regione (WebTur in Friuli Venezia Giulia) e tassa di soggiorno.
 - Pagamenti: caparre e saldi online, preautorizzazioni, carta a garanzia con penale di mancata presentazione, rimborsi, POS Tap to Pay su smartphone Android con NFC. Gli incassi arrivano sul conto della struttura.
-- Fiscalità: fatture elettroniche FatturaPA, note di credito e documenti commerciali. In arrivo: invio diretto allo SdI con ricevute e scarti, scontrino elettronico e corrispettivi tramite un fornitore certificato.
+- Fiscalità: fatture elettroniche FatturaPA, note di credito e documenti commerciali. Invio allo SdI con ricevute e scarti, scontrino elettronico e corrispettivi tramite un fornitore certificato.
 - Operatività: giornata operativa e reception, checkout guidato, registro chiavi, pulizie dal telefono per gli addetti, manutenzione, oggetti smarriti.
 - Cassa e contabilità: casse con chiusura turno, prima nota in partita doppia, scadenziario, export per il commercialista.
 - Hotel: mezza pensione e preparazioni della ristorazione, agenzie e convenzioni, gruppi ed eventi, ruoli per reparto.
 - Servizi ed extra: catalogo extra e supplementi, agenda per spa e trattamenti con professionisti e risorse, vendite anche senza camera.
 - Messaggi email e WhatsApp dal numero della struttura; domotica (termostati KNX e Tuya) collegata al soggiorno: camera pronta per l'arrivo e, con KNX, temperatura impostata al check-in e al check-out.
+- Vendi di più: buoni regalo con codice unico, saldo residuo e scadenza, usabili sul conto; link di pagamento per acconto, saldo o importo libero; upgrade ed extra proposti prima dell'arrivo e «Migliora il tuo soggiorno» nell'area ospite; programma fedeltà con punti per euro speso e livelli Base, Argento e Oro; questionario dopo la partenza con richiesta di recensione e avviso alla struttura se il voto è basso; campagne ed email automatiche (prima dell'arrivo, «ci manchi», anniversario, prenotazione lasciata a metà) nel rispetto del consenso. Programma fedeltà, questionario e recensioni, campagne email: nel piano Completo.
+- Controllo: controllo di gestione con ricavi netti, consumi di magazzino, ore dei turni e altri costi per reparto, margine e costo per camera venduta, export; turni e timbratura con app del dipendente, tag NFC o QR, ferie e permessi, proposta automatica dei turni, export per le paghe; magazzino completo con carico dalle fatture dei fornitori, lotti, scarico automatico dalle vendite e soglie di riordino. Controllo di gestione e magazzino: nel piano Completo.
 - Multi-struttura: dati separati per sede, ruoli, permessi, audit e visione centrale.
 - Import dei dati da altri gestionali (CSV/Excel), API e webhook.
 
@@ -37,15 +43,22 @@
 - [Software per affitti brevi](https://www.welora.it/software-affitti-brevi)
 - [Channel manager](https://www.welora.it/channel-manager)
 - [Check-in online e Alloggiati](https://www.welora.it/check-in-online)
+- [Adempimenti](https://www.welora.it/adempimenti): Alloggiati Web, statistiche ISTAT, tassa di soggiorno, fatturazione elettronica e registro dei consensi privacy dagli stessi dati.
+- [Eventi e sale riunioni](https://www.welora.it/eventi-sale-riunioni): gestionale eventi per hotel: sale riunioni, banqueting, preventivo accettato online, camere del gruppo e fattura dallo stesso conto; per matrimoni, congressi, cene aziendali e gruppi.
 - [POS Tap to Pay](https://www.welora.it/pos-tap-to-pay)
-- [Prodotto](https://www.welora.it/prodotto): tutte le funzioni.
+- [Prodotto](https://www.welora.it/prodotto): tutte le funzioni, compreso «Vendi di più».
 - [Integrazioni e API](https://www.welora.it/integrazioni): elenco dei canali OTA collegabili.
+- [Soluzioni](https://www.welora.it/soluzioni): Welora per hotel, residence, B&B, appartamenti, multi-sede e strutture con servizi.
+- [Reception virtuale e Digital Receptionist](https://www.welora.it/digital-receptionist): accoglienza da remoto, funzioni e prezzi del Digital Receptionist.
+- [Centralino Welora](https://www.welora.it/centralino-welora): centralino collegato a Welora e al Digital Receptionist, funzioni e prezzi.
+- [Programma di segnalazione](https://www.welora.it/segnalatori): per commercialisti, consulenti del turismo e web agency.
+- [Azienda](https://www.welora.it/azienda): perché nasce Welora.
 - [Sicurezza](https://www.welora.it/sicurezza)
 - [Contatti](https://www.welora.it/contatti): commerciale@welora.it (commerciale), support@welora.it (supporto e privacy).
 
 
 ## Funzionalità aggiuntive Welora
-Suggerimenti di prezzo applicabili con un clic (i prezzi dinamici automatici sono in arrivo), report con occupazione, ADR e RevPAR, preventivi commerciali con scadenza e conversione in prenotazione, richiesta di recensione e pareri degli ospiti (NPS), CRM con campagne e fidelizzazione, magazzino/scorte/giacenze, domotica KNX tramite impianti e interfacce compatibili.
+Prezzi dinamici automatici e suggerimenti di prezzo applicabili con un clic, report con occupazione, ADR e RevPAR, preventivi commerciali con scadenza e conversione in prenotazione, richiesta di recensione e pareri degli ospiti (NPS), CRM con campagne e fidelizzazione, magazzino/scorte/giacenze, domotica KNX tramite impianti e interfacce compatibili.
 
 ## Servizio siti web
 Realizzazione di siti web per hotel, B&B e strutture ricettive a partire da 500 € una tantum, su preventivo. Servizio separato dal canone Welora. Dettagli: https://www.welora.it/servizi-siti-web
@@ -54,7 +67,7 @@ Realizzazione di siti web per hotel, B&B e strutture ricettive a partire da 500 
 ## Guide e risorse
 
 - [Guide e risorse](https://www.welora.it/risorse): centro editoriale per l'ospitalità.
-- [Welora Academy](https://www.welora.it/academy/): programma formativo in preparazione.
+- [Welora Academy](https://www.welora.it/academy/): percorsi di formazione sul gestionale e sull'ospitalità.
 - [Guide all'ospitalità](https://www.welora.it/guide/)
 - [PMS, channel manager e booking engine: differenze](https://www.welora.it/guide/pms-channel-manager-booking-engine): guida testuale.
 
@@ -79,5 +92,6 @@ Guide indipendenti dal gestionale, con fonti ufficiali in fondo a ogni pagina.
 - [Voucher TUReSTA in FVG: come funziona per chi ospita](https://www.welora.it/guide/voucher-turesta-fvg)
 - [WhatsApp e Telegram con gli ospiti: come usarli senza perdere messaggi](https://www.welora.it/guide/whatsapp-telegram-ospiti)
 - [Reception virtuale](https://www.welora.it/digital-receptionist)
+- [Confronto costi](https://www.welora.it/confronto): costo di Welora (gestionale, Digital Receptionist e centralino) contro tre prodotti comprati separati, per un hotel da 20 camere e un B&B da 5, con prezzi pubblici verificati il 16/12/2026.
+- [Esempi di prezzo](https://www.welora.it/esempi): cosa usa e quanto paga al mese un B&B da 5 camere (39 €, 54 € con il centralino), un hotel da 20 camere (139 €) e chi ha appartamenti senza reception (39 €).
 - [Sicurezza e privacy](https://www.welora.it/sicurezza)
-- [Programma di segnalazione per commercialisti, consulenti e web agency](https://www.welora.it/segnalatori)

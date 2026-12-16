@@ -18,7 +18,7 @@ Non usare più i loghi vecchi (W in 3D, W verde, W piatta scritta a testo).
 | `assets/brand/welora-mark.svg` | Il simbolo, vettoriale | Logo nelle pagine del sito |
 | `favicon.svg` (cartella di base) | Il simbolo come icona della scheda del browser | Tutte le pagine |
 | `assets/brand/apple-touch-icon.png` | Icona 180×180 | Schermata Home del telefono |
-| `assets/brand/anteprima-1200x630.png` | Immagine di anteprima dei link | `og:image` e `twitter:image` delle pagine |
+| `assets/brand/anteprima-1200x630.jpg` | Immagine di anteprima dei link (JPEG sotto 100 KB; il PNG resta come sorgente) | `og:image` e `twitter:image` delle pagine |
 | `assets/brand/welora-icona-180.png` | Icona 180×180 in PNG | Firma email (molti programmi di posta non mostrano gli SVG) |
 
 ### File grafici pronti (cartella `video-welora-da-caricare/logo-welora/` sul PC del super admin)

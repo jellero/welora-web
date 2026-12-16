@@ -99,13 +99,14 @@
     });
   };
 
-  const markup = `
+  const translateHtml = window.weloraTranslateHtml || (html => html);
+  const markup = translateHtml(`
     <div class="cookie-banner" data-cookie-banner hidden role="dialog" aria-modal="true" aria-labelledby="cookie-title">
       <button class="cookie-close" type="button" data-cookie-reject aria-label="Continua senza cookie analytics">×</button>
       <div class="cookie-copy">
         <strong id="cookie-title">Privacy e cookie</strong>
         <p>Usiamo strumenti tecnici necessari al sito e, solo con il tuo consenso, Google Analytics per misurare l'utilizzo del sito. Puoi accettare, rifiutare o personalizzare la scelta.</p>
-        <p class="cookie-links"><a href="cookies">Cookie Policy</a> · <a href="privacy">Privacy Policy</a></p>
+        <p class="cookie-links"><a href="/cookies">Cookie Policy</a> · <a href="/privacy">Privacy Policy</a></p>
       </div>
       <div class="cookie-actions">
         <button class="cookie-button" type="button" data-cookie-reject>Rifiuta</button>
@@ -130,7 +131,7 @@
           <button class="cookie-button" type="button" data-cookie-save>Salva preferenze</button>
         </div>
       </div>
-    </div>`;
+    </div>`);
 
   const ensureUi = () => {
     if (document.querySelector('[data-cookie-banner]')) return;

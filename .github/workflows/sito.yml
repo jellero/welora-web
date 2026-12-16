@@ -25,7 +25,7 @@ jobs:
       - name: Sintassi PHP
         run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l > /dev/null
       - name: Link interni
-        run: php tests/check-links.php
+        run: php tests/check-links.php && php tools/build-home-css.php --check
       - name: Post di /risorse con un feed finto
         run: php tests/risorse-check.php
   contenitore:

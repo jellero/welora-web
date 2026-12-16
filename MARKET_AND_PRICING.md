@@ -86,18 +86,22 @@ Queste variabili modificano il prezzo, non il diritto ad avere i moduli core.
 
 ### Digital Receptionist
 
-Digital Receptionist non è incluso nel canone Base.
+Digital Receptionist non è incluso nel canone Welora. Listino approvato dal super admin il 16/12/2026, al mese, IVA esclusa:
 
-È un **servizio futuro separato** che sfrutterà i dati autorevoli di Welora per:
+| Voce | Compreso | Al mese |
+|---|---|---|
+| Digital Receptionist | telefono e chat sul sito e nel booking engine, risposte del sistema senza limiti, voce Azure di qualità multilingue (italiano, inglese, tedesco e altre), 100 interventi IA | 10 € |
+| +100 interventi IA | pacchetto | 4,50 € |
+| +500 interventi IA | pacchetto | 20 € |
+| +1.000 interventi IA | pacchetto | 40 € |
+| Voce ElevenLabs | opzione | +6 € |
 
-- rispondere tramite widget web e canali autorizzati;
-- raccogliere dati e preferenze;
-- consultare disponibilità e prezzi reali;
-- preparare proposte e richieste prenotabili;
-- gestire follow-up e upselling controllati;
-- trasferire la conversazione a un operatore mantenendo il contesto.
-
-Prezzo e disponibilità saranno definiti prima dell'attivazione commerciale.
+- **Prima il sistema, l'IA solo quando serve.** Le risposte che il sistema dà da solo (orari, risposte approvate, camere libere e prezzi, menu vocale, passaggio alla reception) non si contano. Un **intervento IA** è una risposta dell'intelligenza artificiale a un messaggio dell'ospite che il sistema non sa gestire da solo.
+- **Niente prezzo a minuti o a conversazioni.**
+- **Quando gli interventi finiscono** il sistema continua a rispondere a quello che sa e passa il resto alla reception. Avvisi all'80% e al 100%, nessun addebito automatico.
+- Da confermare con il super admin: gli interventi non usati non passano al mese dopo; un pacchetto in più vale fino a fine mese.
+- Il **Centralino Welora** si paga a parte: **10 € al mese di canone fisso più 1 € per interno** (decisione del super admin del 16/12/2026). Esempi: 5 interni 15 €, 20 interni 30 €, 50 interni 60 €. Chiamate e telefoni esclusi.
+- Sul sito il prodotto si descrive finito (decisione del super admin del 16/12/2026): niente «in prova» o «in arrivo» per receptionist e centralino.
 
 ## Costi esterni da dichiarare sempre
 
