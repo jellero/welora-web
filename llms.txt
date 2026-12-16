@@ -37,6 +37,7 @@
 - [Software per affitti brevi](https://www.welora.it/software-affitti-brevi)
 - [Channel manager](https://www.welora.it/channel-manager)
 - [Check-in online e Alloggiati](https://www.welora.it/check-in-online)
+- [Eventi e sale riunioni](https://www.welora.it/eventi-sale-riunioni): sale con allestimenti e calendario senza sovrapposizioni, banqueting con menu e coperti, preventivo a versioni accettato online, addebito sul conto dell'evento o del gruppo; per matrimoni, congressi, cene aziendali e gruppi.
 - [POS Tap to Pay](https://www.welora.it/pos-tap-to-pay)
 - [Prodotto](https://www.welora.it/prodotto): tutte le funzioni.
 - [Integrazioni e API](https://www.welora.it/integrazioni): elenco dei canali OTA collegabili.
