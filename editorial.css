@@ -54,3 +54,13 @@
 
 /* Titoletti dei riquadri laterali: non sono titoli della pagina. */
 .editorial-aside .aside-title,.risorse-aside .aside-title{font-family:Inter,"Plus Jakarta Sans",sans-serif;font-size:20px;font-weight:800;line-height:1.1;letter-spacing:-.045em;color:#0f172a;margin:0 0 16px}
+/* Esempi e confronto: righe sotto i totali e grafico a barre. */
+.price-terms{margin:-8px 0 14px;color:var(--muted);font-size:14px;font-weight:700}
+.price-highlight{padding:12px 16px;border-left:4px solid var(--brand,#4f46e5);border-radius:8px;background:#eef2ff;font-weight:800}
+.cost-bars{display:grid;gap:10px;margin:6px 0 10px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 96px;align-items:center;gap:12px;font-size:15px}
+.bar-row i{display:block;width:var(--w);height:18px;border-radius:9px;background:#cbd5e1}
+.bar-row.is-welora i{background:var(--brand,#4f46e5)}
+.bar-row b{text-align:right;white-space:nowrap}
+.saving-year{font-size:17px}
+@media(max-width:560px){.bar-row{grid-template-columns:110px 1fr 76px;font-size:14px}}
