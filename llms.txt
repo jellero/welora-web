@@ -11,6 +11,8 @@
 - Accesso anticipato: -20% sui primi 6 canoni mensili per le strutture selezionate (Light 23,20 €/mese, Completo 35,20 €/mese). Dal settimo mese, mensile ordinario oppure annuale anticipato con il 15% di sconto sui successivi 12 mesi. Chi sceglie l’annuale subito non beneficia anche del -20%.
 - Migrazione dei dati inclusa nell'attivazione per dati esportabili in CSV/Excel.
 - Nessuna commissione Welora sulle prenotazioni dirette e sugli incassi.
+- Digital Receptionist, servizio separato: 10 €/mese + IVA con 100 interventi IA compresi; pacchetti aggiuntivi da 100 (4,50 €), 500 (20 €) e 1.000 interventi (40 €); voce ElevenLabs +6 €/mese. Le risposte che il sistema dà da solo non si contano.
+- Centralino Welora, modulo separato: prezzo in definizione, comunicato prima dell'attivazione.
 - Costi dei provider esterni separati e dichiarati prima: commissioni di pagamento, verifica d'identità a consumo, invio fiscale, commissioni OTA.
 
 ## Funzioni principali
@@ -40,6 +42,11 @@
 - [POS Tap to Pay](https://www.welora.it/pos-tap-to-pay)
 - [Prodotto](https://www.welora.it/prodotto): tutte le funzioni.
 - [Integrazioni e API](https://www.welora.it/integrazioni): elenco dei canali OTA collegabili.
+- [Soluzioni](https://www.welora.it/soluzioni): Welora per hotel, residence, B&B, appartamenti, multi-sede e strutture con servizi.
+- [Reception virtuale e Digital Receptionist](https://www.welora.it/digital-receptionist): accoglienza da remoto, funzioni e prezzi del Digital Receptionist.
+- [Centralino Welora](https://www.welora.it/centralino-welora): centralino collegato a Welora e al Digital Receptionist, funzioni e stato.
+- [Programma di segnalazione](https://www.welora.it/segnalatori): per commercialisti, consulenti del turismo e web agency.
+- [Azienda](https://www.welora.it/azienda): perché nasce Welora.
 - [Sicurezza](https://www.welora.it/sicurezza)
 - [Contatti](https://www.welora.it/contatti): commerciale@welora.it (commerciale), support@welora.it (supporto e privacy).
 
@@ -78,6 +85,4 @@ Guide indipendenti dal gestionale, con fonti ufficiali in fondo a ogni pagina.
 - [Una scheda cliente unica: lo stesso ospite su email, WhatsApp e portali](https://www.welora.it/guide/scheda-cliente-unica)
 - [Voucher TUReSTA in FVG: come funziona per chi ospita](https://www.welora.it/guide/voucher-turesta-fvg)
 - [WhatsApp e Telegram con gli ospiti: come usarli senza perdere messaggi](https://www.welora.it/guide/whatsapp-telegram-ospiti)
-- [Reception virtuale](https://www.welora.it/digital-receptionist)
 - [Sicurezza e privacy](https://www.welora.it/sicurezza)
-- [Programma di segnalazione per commercialisti, consulenti e web agency](https://www.welora.it/segnalatori)
