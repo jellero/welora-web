@@ -4,12 +4,14 @@
 
 ## Prezzo
 
-- Welora Light: 29 €/mese + IVA, da 1 a 5 camere o unità, 1 canale OTA incluso.
-- Welora Completo: 44 €/mese + IVA, fino a 8 camere o unità, 2 canali OTA inclusi.
+- Welora Light: 29 €/mese + IVA, da 1 a 5 camere o unità, 3 utenti inclusi, 1 portale incluso (Booking.com, Airbnb…).
+- Welora Completo: 44 €/mese + IVA, fino a 8 camere o unità, 3 utenti inclusi, 2 portali inclusi (Booking.com, Airbnb…).
 - Da 9 a 15 camere: 59 €/mese; da 16 a 30 camere: 99 €/mese; oltre 30: su preventivo (funzioni del Completo).
 - Pagamento annuale anticipato: 15% di sconto sul canone Welora, anche ai rinnovi annuali, non cumulabile con altre promozioni. Light 295,80 €/anno (24,65 €/mese equivalenti), Completo 448,80 €/anno (37,40 €/mese equivalenti), fasce 9–15 unità 601,80 €/anno, 16–30 unità 1.009,80 €/anno, IVA esclusa. Oltre 30 unità su preventivo. Esclusi i costi esterni a consumo.
-- Accesso anticipato: -20% sui primi 6 canoni mensili per le strutture selezionate (Light 23,20 €/mese, Completo 35,20 €/mese). Dal settimo mese, mensile ordinario oppure annuale anticipato con il 15% di sconto sui successivi 12 mesi. Chi sceglie l’annuale subito non beneficia anche del -20%.
+- Sconto di lancio: -20% sui primi 6 canoni mensili con pagamento mensile (Light 23,20 €/mese, Completo 35,20 €/mese). Dal settimo mese, mensile ordinario oppure annuale anticipato con il 15% di sconto sui successivi 12 mesi. Chi sceglie l’annuale subito non beneficia anche del -20%.
 - Migrazione dei dati inclusa nell'attivazione per dati esportabili in CSV/Excel.
+- Nessun vincolo: con il mensile si disdice quando si vuole; con l'annuale anticipato il canone copre i 12 mesi pagati. I dati restano della struttura e vengono esportati su richiesta.
+- Attivazioni dal 15 febbraio 2027; la demo si chiede dal sito.
 - Nessuna commissione Welora sulle prenotazioni dirette e sugli incassi.
 - Digital Receptionist, servizio separato: 10 €/mese + IVA con 100 interventi IA compresi; pacchetti aggiuntivi da 100 (4,50 €), 500 (20 €) e 1.000 interventi (40 €); voce ElevenLabs +6 €/mese. Le risposte che il sistema dà da solo non si contano. Telefono e chat sul sito e nel booking engine; voce multilingue (italiano, inglese, tedesco e altre).
 - Centralino Welora, modulo separato: 10 €/mese + IVA di canone fisso più 1 €/mese per interno (5 interni = 15 €, 20 interni = 30 €). Chiamate e telefoni esclusi.
