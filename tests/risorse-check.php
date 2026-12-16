@@ -101,7 +101,7 @@ $main = risorse_post_main($cin, [$cin, $post(8, 'altro-cin', '2027-01-11T09:00:0
 $check('titolo escapato', str_contains($main, '<h1>Il CIN: cos’è &lt;e&gt; dove va</h1>'));
 $check('video del sito con poster', str_contains($main, '<video class="risorse-video"') && str_contains($main, 'src="/risorse/il-cin-cos-e/video.mp4?v=42"') && str_contains($main, 'poster="/risorse/il-cin-cos-e/copertina.jpg?v=42"'));
 $check('nessun iframe dei social', !str_contains($main, '<iframe'));
-$check('fonti con link solo https', str_contains($main, '<a href="https://bdsr.ministeroturismo.gov.it" rel="noopener nofollow" target="_blank">Ministero del Turismo</a>') && str_contains($main, '<li>D.L. 145/2023</li>') && !str_contains($main, 'javascript:'));
+$check('fonti: solo quelle con link https, le note senza link restano in admin', str_contains($main, '<a href="https://bdsr.ministeroturismo.gov.it" rel="noopener nofollow" target="_blank">Ministero del Turismo</a>') && !str_contains($main, 'D.L. 145/2023') && !str_contains($main, 'javascript:'));
 $check('data della verifica', str_contains($main, 'Fonti verificate il 10 gennaio 2027.'));
 $check('link alla voce del manuale', str_contains($main, 'href="/manuale/#tariffe"'));
 $check('voce del manuale che non c’è: indice', risorse_manual_link('voce-inesistente', dirname(__DIR__)) === '/manuale/');

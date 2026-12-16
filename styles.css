@@ -333,3 +333,5 @@ h3 { font-size: 22px; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+.footer-social{display:inline-flex;gap:14px;align-items:center}.footer-social a{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.8);transition:background .2s,color .2s}.footer-social a:hover{background:var(--brand);border-color:var(--brand);color:#fff}
