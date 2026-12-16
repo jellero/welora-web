@@ -9,6 +9,7 @@ declare(strict_types=1);
  */
 
 require __DIR__ . '/lib/risorse.php';
+require __DIR__ . '/lib/newsletter.php';
 
 header('X-Content-Type-Options: nosniff');
 $root = __DIR__;
@@ -25,7 +26,8 @@ if ($view === 'sitemap') {
     exit;
 }
 
-$base = (string) file_get_contents($root . '/risorse.html');
+// Il riquadro della newsletter va in fondo a /risorse e a ogni post (lib/newsletter.php).
+$base = str_replace('</main>', weloraNewsletterBox() . '</main>', (string) file_get_contents($root . '/risorse.html'));
 $notFound = static function () use ($base): never {
     http_response_code(404);
     header('X-Robots-Tag: noindex');
@@ -76,4 +78,4 @@ if ($file !== '') {
 header('Cache-Control: no-cache');
 [$header, $rest] = explode('<main id="main">', $base, 2);
 $footer = explode('</main>', $rest, 2)[1] ?? '</body></html>';
-echo risorse_head($header, $post) . '<main id="main">' . risorse_post_main($post, $posts, $root) . '</main>' . $footer;
+echo risorse_head($header, $post) . '<main id="main">' . risorse_post_main($post, $posts, $root) . weloraNewsletterBox() . '</main>' . $footer;

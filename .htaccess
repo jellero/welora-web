@@ -23,6 +23,10 @@ RewriteRule ^risorse/?$ risorse.php [QSA,L]
 RewriteRule ^risorse/([a-z0-9]+(?:-[a-z0-9]+)*)/?$ risorse.php?view=post&slug=$1 [L]
 RewriteRule ^risorse/([a-z0-9]+(?:-[a-z0-9]+)*)/((?:copertina|copertina-verticale|copertina-larga)\.(?:jpg|png)|video\.mp4|video-orizzontale\.mp4)$ risorse.php?view=post&slug=$1&file=$2 [L]
 RewriteRule ^sitemap\.xml$ risorse.php?view=sitemap [L]
+# Newsletter (iscrizione e conferma) e disiscrizione con un clic: i dati stanno in admin (lib/newsletter.php).
+RewriteRule ^newsletter/?$ newsletter.php [QSA,L]
+RewriteRule ^newsletter/conferma/?$ newsletter.php?view=conferma [QSA,L]
+RewriteRule ^disiscrizione/?$ disiscrizione.php [QSA,L]
 RewriteRule ^(academy|guide)/?$ editorial-public.php?view=$1 [L]
 RewriteCond %{REQUEST_FILENAME}.html !-f
 RewriteRule ^(academy|guide)/([a-z0-9]+(?:-[a-z0-9]+)*)/?$ editorial-public.php?view=$1&slug=$2 [L]

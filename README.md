@@ -52,6 +52,14 @@ Dall'11/12/2026 il sito **non manda email da solo** e non ha password di posta. 
 
 Se admin non risponde, il modulo chiede di scrivere direttamente a commerciale@welora.it: la richiesta non si perde in silenzio.
 
+### Fonte delle richieste, email della demo e newsletter
+
+- **Fonte.** `consent.js` ricorda, solo per la scheda aperta (`sessionStorage`, niente cookie), la prima pagina della visita con i soli parametri utm e il nome del sito da cui si arriva. Ai moduli (`data-lead-form`, `data-contact-form`, `data-newsletter-form`) aggiunge questi campi nascosti più la pagina del modulo. Admin li salva con la richiesta e conta le richieste di demo per fonte e per settimana (Master → Richieste dal sito).
+- **Email della demo.** Il modulo della home ha una casella non spuntata per ricevere 2 email nei 7 giorni dopo la richiesta. Le parole sono le stesse di `DemoFollowupMail::CONSENT` in admin: se cambiano qui, vanno cambiate anche lì.
+- **Newsletter.** `/newsletter` (iscrizione, con la spunta del consenso; parole in `lib/newsletter.php`, uguali a `NewsletterMail::CONSENT` in admin), `/newsletter/conferma?t=…` (pulsante della doppia conferma), riquadro in fondo a `/risorse` e ai post. Il sito non tiene iscritti: scrive in admin con la sua chiave.
+- **Disiscrizione con un clic.** `/disiscrizione?t=…` mostra un pulsante; risponde anche al «Annulla iscrizione» dei programmi di posta (POST `List-Unsubscribe=One-Click`, RFC 8058). Vale per le email della demo e per la newsletter.
+- Dettagli: `docs/ADMIN_AUTOMATION.md` e `docs/MARKETING_WELORA.md` del repository Welora.
+
 ## Struttura
 
 - `index.html`: home con funzionalità, prezzi, calcolo del risparmio, FAQ, ricavi/CRM, servizio siti web e form di richiesta demo;

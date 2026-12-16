@@ -192,3 +192,67 @@
     ensureUi();
   }
 })();
+
+// Fonte delle richieste (docs/ADMIN_AUTOMATION.md di jellero/welora, «Fonte della richiesta»): alla prima pagina della
+// visita il sito ricorda, solo per questa scheda (sessionStorage, niente cookie, niente servizi esterni), la pagina di
+// partenza con i soli parametri utm e il nome del sito da cui si arriva. Quando si manda un modulo li aggiunge come campi
+// nascosti, insieme alla pagina del modulo: admin conta le richieste di demo per fonte e per settimana.
+(() => {
+  'use strict';
+
+  const KEY = 'welora_source_v1';
+  const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  const FORMS = 'form[data-lead-form], form[data-contact-form], form[data-newsletter-form]';
+  let source = null;
+  try {
+    source = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+  } catch (_) {
+    source = null;
+  }
+  if (!source || typeof source !== 'object') {
+    const params = new URLSearchParams(location.search);
+    const kept = new URLSearchParams();
+    source = { referrer_host: '' };
+    UTM.forEach(name => {
+      const value = (params.get(name) || '').slice(0, 100);
+      source[name] = value;
+      if (value) kept.set(name, value);
+    });
+    const query = kept.toString();
+    source.landing_page = (location.pathname + (query ? '?' + query : '')).slice(0, 300);
+    try {
+      const referrer = document.referrer ? new URL(document.referrer) : null;
+      if (referrer && referrer.hostname !== location.hostname) source.referrer_host = referrer.hostname.slice(0, 253);
+    } catch (_) {
+      source.referrer_host = '';
+    }
+    try {
+      sessionStorage.setItem(KEY, JSON.stringify(source));
+    } catch (_) {
+      // Senza sessionStorage la fonte vale solo per questa pagina.
+    }
+  }
+
+  const fill = () => {
+    const values = { ...source, form_page: location.pathname.slice(0, 300) };
+    document.querySelectorAll(FORMS).forEach(form => {
+      Object.entries(values).forEach(([name, value]) => {
+        if (typeof value !== 'string') return;
+        let input = form.querySelector(`input[type="hidden"][name="${name}"]`);
+        if (!input) {
+          input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = name;
+          form.appendChild(input);
+        }
+        input.value = value;
+      });
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fill, { once: true });
+  } else {
+    fill();
+  }
+})();
