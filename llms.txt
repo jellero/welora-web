@@ -13,7 +13,7 @@
 - Nessun vincolo: con il mensile si disdice quando si vuole; con l'annuale anticipato il canone copre i 12 mesi pagati. I dati restano della struttura e vengono esportati su richiesta.
 - Attivazioni dal 15 febbraio 2027; la demo si chiede dal sito.
 - Nessuna commissione Welora sulle prenotazioni dirette e sugli incassi.
-- Digital Receptionist, servizio separato: 10 €/mese + IVA con 100 interventi IA compresi; pacchetti aggiuntivi da 100 (4,50 €), 500 (20 €) e 1.000 interventi (40 €); voce ElevenLabs +6 €/mese. Le risposte che il sistema dà da solo non si contano. Telefono e chat sul sito e nel booking engine; voce multilingue (italiano, inglese, tedesco e altre).
+- Digital Receptionist, servizio separato: 10 €/mese + IVA con 100 risposte libere dell'IA al mese comprese; pacchetti aggiuntivi da 100 (4,50 €), 500 (20 €) e 1.000 risposte (40 €); voce ElevenLabs +6 €/mese. Le domande frequenti (orari, wifi, prezzi) sono gratis. Telefono e chat sul sito e nel booking engine; voce multilingue (italiano, inglese, tedesco e altre).
 - Centralino Welora, modulo separato: 10 €/mese + IVA di canone fisso più 1 €/mese per interno (5 interni = 15 €, 20 interni = 30 €). Chiamate e telefoni esclusi.
 - Costi dei provider esterni separati e dichiarati prima: commissioni di pagamento, verifica d'identità a consumo, invio fiscale, commissioni OTA.
 

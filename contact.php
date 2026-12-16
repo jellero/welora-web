@@ -42,7 +42,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         'operations' => 'Automazioni operative',
         'multisite' => 'Multi-sede',
         'services' => 'Servizi e beni',
-        'receptionist' => 'Digital Receptionist futuro',
+        'receptionist' => 'Digital Receptionist',
     ];
 
     $needsRaw = $_POST['needs'] ?? [];
