@@ -1,6 +1,6 @@
 # Welora
 
-> Welora è un gestionale alberghiero (PMS) in cloud, italiano, per hotel, B&B, affittacamere, case vacanza e affitti brevi, dalla singola struttura al multi-sede. Riunisce, con piani da €29/mese + IVA, PMS, channel manager, booking engine, check-in online con Alloggiati Web, pagamenti e POS Tap to Pay dal telefono, fatturazione elettronica, pulizie, cassa, contabilità e automazioni. Lancio commerciale: 15 febbraio 2027. Sviluppato a Tolmezzo (UD), Friuli Venezia Giulia.
+> Welora è un gestionale alberghiero (PMS) in cloud, italiano, per hotel, B&B, affittacamere, case vacanza e affitti brevi, dalla singola struttura al multi-sede. Riunisce, con piani da 29 €/mese + IVA, PMS, channel manager, booking engine, check-in online con Alloggiati Web, pagamenti e POS Tap to Pay dal telefono, fatturazione elettronica, pulizie, cassa, contabilità e automazioni. Lancio commerciale: 15 febbraio 2027. Sviluppato a Tolmezzo (UD), Friuli Venezia Giulia.
 
 ## Prezzo
 
