@@ -37,6 +37,7 @@
 - [Software per affitti brevi](https://www.welora.it/software-affitti-brevi)
 - [Channel manager](https://www.welora.it/channel-manager)
 - [Check-in online e Alloggiati](https://www.welora.it/check-in-online)
+- [Adempimenti](https://www.welora.it/adempimenti): Alloggiati Web, statistiche ISTAT, tassa di soggiorno, fatturazione elettronica e registro dei consensi privacy dagli stessi dati.
 - [POS Tap to Pay](https://www.welora.it/pos-tap-to-pay)
 - [Prodotto](https://www.welora.it/prodotto): tutte le funzioni.
 - [Integrazioni e API](https://www.welora.it/integrazioni): elenco dei canali OTA collegabili.
