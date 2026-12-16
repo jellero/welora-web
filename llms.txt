@@ -79,5 +79,6 @@ Guide indipendenti dal gestionale, con fonti ufficiali in fondo a ogni pagina.
 - [Voucher TUReSTA in FVG: come funziona per chi ospita](https://www.welora.it/guide/voucher-turesta-fvg)
 - [WhatsApp e Telegram con gli ospiti: come usarli senza perdere messaggi](https://www.welora.it/guide/whatsapp-telegram-ospiti)
 - [Reception virtuale](https://www.welora.it/digital-receptionist)
+- [Confronto costi](https://www.welora.it/confronto): costo di Welora (gestionale, Digital Receptionist e centralino) contro tre prodotti comprati separati, per un hotel da 20 camere e un B&B da 5, con prezzi pubblici verificati il 16/12/2026.
 - [Sicurezza e privacy](https://www.welora.it/sicurezza)
 - [Programma di segnalazione per commercialisti, consulenti e web agency](https://www.welora.it/segnalatori)
