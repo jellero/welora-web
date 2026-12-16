@@ -37,6 +37,7 @@
 - [Software per affitti brevi](https://www.welora.it/software-affitti-brevi)
 - [Channel manager](https://www.welora.it/channel-manager)
 - [Check-in online e Alloggiati](https://www.welora.it/check-in-online)
+- [Saloni e barbieri](https://www.welora.it/saloni-barbieri): gestionale per parrucchieri e barbieri, indipendenti o in hotel: agenda con fasi e posa, prenotazione online, schede tecniche e formule colore, cassa, magazzino e acquisti, postazioni, promemoria e report.
 - [POS Tap to Pay](https://www.welora.it/pos-tap-to-pay)
 - [Prodotto](https://www.welora.it/prodotto): tutte le funzioni.
 - [Integrazioni e API](https://www.welora.it/integrazioni): elenco dei canali OTA collegabili.
