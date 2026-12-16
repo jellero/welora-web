@@ -34,6 +34,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Immagine PHP dal mirror di Google (Docker Hub può bloccare i runner)
+        run: |
+          docker pull -q mirror.gcr.io/library/php:8.4-apache \
+            && docker tag mirror.gcr.io/library/php:8.4-apache php:8.4-apache \
+            || echo "mirror non raggiungibile: la build userà Docker Hub"
       - name: Pagine, rimandi e file nascosti
         run: bash tests/check-site.sh
   rilascio:
@@ -42,5 +47,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Immagine PHP dal mirror di Google (Docker Hub può bloccare i runner)
+        run: |
+          docker pull -q mirror.gcr.io/library/php:8.4-apache \
+            && docker tag mirror.gcr.io/library/php:8.4-apache php:8.4-apache \
+            || echo "mirror non raggiungibile: la build userà Docker Hub"
       - name: Primo rilascio, controlli rossi, ritorno indietro
         run: bash tests/check-release.sh
