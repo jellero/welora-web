@@ -47,7 +47,7 @@
 - [Eventi e sale riunioni](https://www.welora.it/eventi-sale-riunioni): gestionale eventi per hotel: sale riunioni, banqueting, preventivo accettato online, camere del gruppo e fattura dallo stesso conto; per matrimoni, congressi, cene aziendali e gruppi.
 - [POS Tap to Pay](https://www.welora.it/pos-tap-to-pay)
 - [Prodotto](https://www.welora.it/prodotto): tutte le funzioni, compreso «Vendi di più».
-- [Integrazioni e API](https://www.welora.it/integrazioni): elenco dei canali OTA collegabili.
+- [Integrazioni e API](https://www.welora.it/integrazioni): elenco dei portali collegabili.
 - [Soluzioni](https://www.welora.it/soluzioni): Welora per hotel, residence, B&B, appartamenti, multi-sede e strutture con servizi.
 - [Reception virtuale e Digital Receptionist](https://www.welora.it/digital-receptionist): accoglienza da remoto, funzioni e prezzi del Digital Receptionist.
 - [Centralino Welora](https://www.welora.it/centralino-welora): centralino collegato a Welora e al Digital Receptionist, funzioni e prezzi.
@@ -75,6 +75,12 @@ Realizzazione di siti web per hotel, B&B e strutture ricettive a partire da 500 
 
 Guide indipendenti dal gestionale, con fonti ufficiali in fondo a ogni pagina.
 
+- [Reception virtuale e reception da remoto: come funziona in un hotel](https://www.welora.it/guide/reception-virtuale-hotel)
+- [Channel manager per affittacamere e piccoli B&B: cosa serve davvero](https://www.welora.it/guide/channel-manager-affittacamere-bb)
+- [Gestionale per hotel con spa e area wellness: servizi, orari e prenotazioni](https://www.welora.it/guide/gestionale-hotel-spa-wellness)
+- [Alloggiati Web: invio automatico delle schedine, come funziona](https://www.welora.it/guide/alloggiati-web-invio-automatico)
+- [Gestione magazzino hotel: carichi da fattura e scarichi dalle vendite](https://www.welora.it/guide/gestione-magazzino-hotel)
+- [Gestionale hotel: prezzi e quanto costa davvero nel 2027](https://www.welora.it/guide/gestionale-hotel-prezzi)
 - [Alloggiati Web passo passo: come comunicare gli ospiti alla Questura](https://www.welora.it/guide/alloggiati-web-passo-passo)
 - [Check-in online e privacy: cosa puoi fare, cosa no (aggiornato al 2026)](https://www.welora.it/guide/check-in-online-privacy)
 - [Gestire più strutture: dalla camera singola all'hotel con più sedi](https://www.welora.it/guide/gestire-piu-strutture)
@@ -87,7 +93,6 @@ Guide indipendenti dal gestionale, con fonti ufficiali in fondo a ogni pagina.
 - [Magazzino e frigobar in hotel: sapere cosa c'è, cosa manca e cosa è stato consumato](https://www.welora.it/guide/magazzino-frigobar-hotel)
 - [PMS, channel manager e booking engine: quali sono le differenze?](https://www.welora.it/guide/pms-channel-manager-booking-engine)
 - [Ricarica auto elettriche in hotel: gratis, a consumo o a tempo?](https://www.welora.it/guide/ricarica-auto-elettriche-hotel)
-- [Salone e barbiere in hotel: agenda, clienti e prodotti nello stesso gestionale](https://www.welora.it/guide/salone-barbiere-hotel)
 - [Una scheda cliente unica: lo stesso ospite su email, WhatsApp e portali](https://www.welora.it/guide/scheda-cliente-unica)
 - [Voucher TUReSTA in FVG: come funziona per chi ospita](https://www.welora.it/guide/voucher-turesta-fvg)
 - [WhatsApp e Telegram con gli ospiti: come usarli senza perdere messaggi](https://www.welora.it/guide/whatsapp-telegram-ospiti)

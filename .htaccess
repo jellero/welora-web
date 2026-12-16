@@ -18,6 +18,7 @@ RewriteRule ^de/prodotto(?:\.html)?/?$ https://www.welora.it/de/funktionen [R=30
 RewriteRule ^de/centralino-welora(?:\.html)?/?$ https://www.welora.it/de/telefonanlage [R=301,L]
 RewriteRule ^de/digital-receptionist(?:\.html)?/?$ https://www.welora.it/de/virtuelle-rezeption [R=301,L]
 RewriteRule ^de/contatti(?:\.html)?/?$ https://www.welora.it/de/kontakt [R=301,L]
+RewriteRule ^guide/salone-barbiere-hotel(?:\.html)?/?$ https://www.welora.it/guide/ [R=301,L]
 
 # /index.html -> /  (redirect permanente)
 RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
