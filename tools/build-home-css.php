@@ -1,10 +1,10 @@
 <?php
-// Unisce i 7 fogli di stile della home in home-bundle.css (stesso ordine della cascata).
+// Unisce gli 8 fogli di stile della home in home-bundle.css (stesso ordine della cascata).
 // Uso: php tools/build-home-css.php        -> riscrive home-bundle.css
 //      php tools/build-home-css.php --check -> esce con 1 se home-bundle.css non è aggiornato
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 $root = dirname(__DIR__);
-$parts = ['styles.css', 'blue-theme.css', 'consent.css', 'home-enhancements.css', 'nav-flat.css', 'calm.css', 'home.css'];
+$parts = ['styles.css', 'blue-theme.css', 'consent.css', 'home-enhancements.css', 'nav-flat.css', 'calm.css', 'home.css', 'footer.css'];
 $out = "/* File generato da tools/build-home-css.php: non modificarlo a mano. */\n";
 foreach ($parts as $p) {
     $css = file_get_contents("$root/$p");
