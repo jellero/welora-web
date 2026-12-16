@@ -423,7 +423,7 @@ h3 { font-size: 22px; }
 .header-actions .header-cta{display:inline-flex;white-space:nowrap}
 .header-login{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border:1px solid rgba(255,255,255,.38);border-radius:12px;color:#fff;font-size:14px;font-weight:750;white-space:nowrap;text-decoration:none;transition:background .2s,border-color .2s}
 .header-login:hover,.header-login:focus-visible{background:rgba(255,255,255,.13);border-color:#fff}
-@media(max-width:1440px){
+@media(max-width:1120px){
   .header-inner{gap:12px}
   .menu-toggle{display:block;order:3;margin-left:0}
   .header-actions{margin-left:auto;order:2}
@@ -452,6 +452,25 @@ h3 { font-size: 22px; }
 .lang-switch a[aria-current="true"]{opacity:1;background:rgba(127,127,127,.16)}
 .lang-switch a:hover,.lang-switch a:focus-visible{opacity:1}
 @media(max-width:860px){.lang-switch{grid-column:1/-1;justify-content:center}}
+/* Menu «Per chi» a tendina. */
+.nav-group{position:relative}
+.nav-group>summary{list-style:none;cursor:pointer;white-space:nowrap;color:#475569}
+.nav-group>summary::-webkit-details-marker{display:none}
+.nav-group>summary::after{content:"▾";margin-left:5px;font-size:.85em}
+.nav-group>summary:hover,.nav-group[open]>summary{color:var(--text)}
+.nav-sub{position:absolute;top:calc(100% + 14px);left:-14px;z-index:60;display:flex;flex-direction:column;min-width:230px;padding:8px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
+.nav-sub a{padding:9px 12px;border-radius:8px;color:var(--text)!important}
+.nav-sub a:hover,.nav-sub a:focus-visible{background:#f1f5f9}
+@media(max-width:1120px){
+  .nav-group>summary{padding:11px;font-size:14px;color:var(--text)}
+  .nav-sub{position:static;min-width:0;padding:0 0 4px 14px;border:0;box-shadow:none}
+}
+/* Home: riga secondaria del titolo e righe dei servizi in più. */
+.hero-tagline{margin:10px auto 0;font-size:clamp(18px,2.2vw,24px);font-weight:700;opacity:.86}
+.section-tight{padding:42px 0}
+.extra-rows{display:grid;gap:14px;max-width:920px;margin-inline:auto}
+.extra-row{margin:0;padding:18px 22px;border:1px solid var(--line);border-radius:16px;background:#fff;font-size:16px}
+.extra-row a{font-weight:800;color:var(--brand-dark);white-space:nowrap}
 
 /* ---- calm.css ---- */
 /* Tema Welora "Moderno luminoso": bianco, blu elettrico con sfumatura indaco, superfici leggere.

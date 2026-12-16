@@ -137,3 +137,8 @@
     });
   }
 })();
+
+// Chiude la tendina «Per chi» quando si clicca fuori.
+document.addEventListener('click', event => {
+  document.querySelectorAll('.nav-group[open]').forEach(group => { if (!group.contains(event.target)) group.removeAttribute('open'); });
+});
