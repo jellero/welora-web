@@ -4,7 +4,7 @@
 
 ## Prezzo
 
-- Welora Light: 29 €/mese + IVA, da 1 a 3 camere o unità, 1 canale OTA incluso.
+- Welora Light: 29 €/mese + IVA, da 1 a 5 camere o unità, 1 canale OTA incluso.
 - Welora Completo: 44 €/mese + IVA, fino a 8 camere o unità, 2 canali OTA inclusi.
 - Da 9 a 15 camere: 59 €/mese; da 16 a 30 camere: 99 €/mese; oltre 30: su preventivo (funzioni del Completo).
 - Pagamento annuale anticipato: 15% di sconto sul canone Welora, anche ai rinnovi annuali, non cumulabile con altre promozioni. Light 295,80 €/anno (24,65 €/mese equivalenti), Completo 448,80 €/anno (37,40 €/mese equivalenti), fasce 9–15 unità 601,80 €/anno, 16–30 unità 1.009,80 €/anno, IVA esclusa. Oltre 30 unità su preventivo. Esclusi i costi esterni a consumo.
@@ -91,5 +91,5 @@ Guide indipendenti dal gestionale, con fonti ufficiali in fondo a ogni pagina.
 - [WhatsApp e Telegram con gli ospiti: come usarli senza perdere messaggi](https://www.welora.it/guide/whatsapp-telegram-ospiti)
 - [Reception virtuale](https://www.welora.it/digital-receptionist)
 - [Confronto costi](https://www.welora.it/confronto): costo di Welora (gestionale, Digital Receptionist e centralino) contro tre prodotti comprati separati, per un hotel da 20 camere e un B&B da 5, con prezzi pubblici verificati il 16/12/2026.
-- [Esempi di prezzo](https://www.welora.it/esempi): cosa usa e quanto paga al mese un B&B da 5 camere (69 €), un hotel da 20 camere (139 €) e chi ha appartamenti senza reception (39 €).
+- [Esempi di prezzo](https://www.welora.it/esempi): cosa usa e quanto paga al mese un B&B da 5 camere (54 €), un hotel da 20 camere (139 €) e chi ha appartamenti senza reception (39 €).
 - [Sicurezza e privacy](https://www.welora.it/sicurezza)
