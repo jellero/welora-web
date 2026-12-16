@@ -17,7 +17,7 @@
   const menuToggle = $('[data-menu-toggle]');
 
   if (menu) {
-    menu.setAttribute('aria-label', 'Navigazione principale');
+    menu.setAttribute('aria-label', (window.weloraT || (s => s))('Navigazione principale'));
 
     $$('a', menu).forEach(link => {
       const href = link.getAttribute('href') || '';
@@ -39,10 +39,12 @@
     const login = document.createElement('a');
     login.className = 'header-login';
     login.href = 'https://portal.welora.it/';
-    login.textContent = 'Accedi';
-    login.setAttribute('aria-label', 'Accedi al portale Welora');
+    login.textContent = (window.weloraT || (s => s))('Accedi');
+    login.setAttribute('aria-label', (window.weloraT || (s => s))('Accedi al portale Welora'));
     headerCta.before(actions);
     actions.append(login, headerCta);
+    const langSwitch = $('.lang-switch');
+    if (langSwitch) actions.prepend(langSwitch);
   }
 
   const header = $('[data-header]');
@@ -70,10 +72,10 @@
     const formResult = query.get('form');
 
     if (formResult === 'success' && status) {
-      status.textContent = 'Richiesta inviata. Controlla la tua email per la conferma.';
+      status.textContent = (window.weloraT || (s => s))('Richiesta inviata. Controlla la tua email per la conferma.');
       status.classList.add('success');
     } else if (formResult === 'error' && status) {
-      status.textContent = 'Invio non riuscito. Usa uno dei contatti diretti indicati nella pagina.';
+      status.textContent = (window.weloraT || (s => s))('Invio non riuscito. Usa uno dei contatti diretti indicati nella pagina.');
       status.classList.add('error');
     }
 
@@ -87,8 +89,8 @@
 
       if (submitButton) {
         submitButton.disabled = true;
-        submitButton.dataset.originalText = submitButton.textContent || 'Invia richiesta';
-        submitButton.textContent = 'Invio in corso…';
+        submitButton.dataset.originalText = submitButton.textContent || (window.weloraT || (s => s))('Invia richiesta');
+        submitButton.textContent = (window.weloraT || (s => s))('Invio in corso…');
       }
       if (status) {
         status.textContent = '';
@@ -109,27 +111,27 @@
         try {
           payload = await response.json();
         } catch (_) {
-          throw new Error('Il server non ha restituito una risposta valida.');
+          throw new Error((window.weloraT || (s => s))('Il server non ha restituito una risposta valida.'));
         }
 
         if (!response.ok || !payload?.ok) {
-          throw new Error(payload?.message || 'Invio non riuscito.');
+          throw new Error((window.weloraLang ? '' : payload?.message) || (window.weloraT || (s => s))('Invio non riuscito.'));
         }
 
         contactForm.reset();
         if (status) {
-          status.textContent = payload.message || 'Richiesta inviata.';
+          status.textContent = (window.weloraLang ? '' : payload.message) || (window.weloraT || (s => s))('Richiesta inviata.');
           status.classList.add('success');
         }
       } catch (error) {
         if (status) {
-          status.textContent = `${error.message || 'Invio non riuscito.'} In alternativa usa uno dei contatti diretti indicati nella pagina.`;
+          status.textContent = `${error.message || (window.weloraT || (s => s))('Invio non riuscito.')} ${(window.weloraT || (s => s))('In alternativa usa uno dei contatti diretti indicati nella pagina.')}`;
           status.classList.add('error');
         }
       } finally {
         if (submitButton) {
           submitButton.disabled = false;
-          submitButton.textContent = submitButton.dataset.originalText || 'Invia richiesta';
+          submitButton.textContent = submitButton.dataset.originalText || (window.weloraT || (s => s))('Invia richiesta');
         }
       }
     });
