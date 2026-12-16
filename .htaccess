@@ -9,6 +9,16 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^welora\.it$ [NC]
 RewriteRule ^ https://www.welora.it%{REQUEST_URI} [R=301,L]
 
+# Pagine EN/DE con indirizzi tradotti (16/12/2026): i vecchi indirizzi restano validi.
+RewriteRule ^en/prodotto(?:\.html)?/?$ https://www.welora.it/en/features [R=301,L]
+RewriteRule ^en/centralino-welora(?:\.html)?/?$ https://www.welora.it/en/phone-system [R=301,L]
+RewriteRule ^en/digital-receptionist(?:\.html)?/?$ https://www.welora.it/en/virtual-reception [R=301,L]
+RewriteRule ^en/contatti(?:\.html)?/?$ https://www.welora.it/en/contact [R=301,L]
+RewriteRule ^de/prodotto(?:\.html)?/?$ https://www.welora.it/de/funktionen [R=301,L]
+RewriteRule ^de/centralino-welora(?:\.html)?/?$ https://www.welora.it/de/telefonanlage [R=301,L]
+RewriteRule ^de/digital-receptionist(?:\.html)?/?$ https://www.welora.it/de/virtuelle-rezeption [R=301,L]
+RewriteRule ^de/contatti(?:\.html)?/?$ https://www.welora.it/de/kontakt [R=301,L]
+
 # /index.html -> /  (redirect permanente)
 RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
 RewriteRule ^(.*/)?index\.html$ https://www.welora.it/%1 [R=301,L]
