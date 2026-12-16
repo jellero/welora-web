@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/lib/welora-admin.php';
+require_once __DIR__ . '/lib/newsletter.php';
 
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
@@ -107,7 +107,9 @@ $payload = [
     'business_type' => $businessType,
     'message' => $message,
     'privacy' => true,
-];
+    // Casella delle email della demo (solo modulo della home): admin registra il consenso con le sue parole.
+    'followups' => isset($_POST['followups']),
+] + weloraSourceFields($_POST);
 // Un secondo tentativo con la stessa chiave: admin la registra una volta sola anche se il primo era arrivato.
 $result = weloraAdminPost('/internal/admin/v1/site/requests', $payload);
 if ($result['status'] === 0 || $result['status'] >= 500) {
