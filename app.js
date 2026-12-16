@@ -15,7 +15,7 @@
         'Pulizie dal telefono per gli addetti e stato camere',
         'Check-in, pagamenti, fatture e cassa sullo stesso conto*'
       ],
-      image: 'assets/screens/gestionale-planning.webp?v=fhd1',
+      image: '/assets/screens/gestionale-planning.webp?v=fhd1',
       alt: 'Planning Welora per strutture ricettive'
     },
     wellness: {
@@ -28,7 +28,7 @@
         'Stessi pagamenti, documenti fiscali e storico cliente',
         'Agenda con professionisti, competenze, turni, cabine e buffer'
       ],
-      image: 'assets/screens/gestionale-incassa.webp?v=fhd2',
+      image: '/assets/screens/gestionale-incassa.webp?v=fhd2',
       alt: 'Servizi ed extra gestiti con Welora'
     },
     services: {
@@ -41,7 +41,7 @@
         'Codice serratura e clima pronti all’arrivo*',
         'Pulizie assegnate al checkout, accessi revocati alla partenza'
       ],
-      image: 'assets/screens/gestionale-clima.webp?v=fhd1',
+      image: '/assets/screens/gestionale-clima.webp?v=fhd1',
       alt: 'Operatività Welora per appartamenti e affitti brevi'
     },
     hybrid: {
@@ -54,7 +54,7 @@
         'Servizi e flussi condivisi o locali',
         'Visione centrale per controllo e crescita'
       ],
-      image: 'assets/screens/gestionale-planning.webp?v=fhd1',
+      image: '/assets/screens/gestionale-planning.webp?v=fhd1',
       alt: 'Gestione multi-sede Welora'
     }
   };
@@ -67,13 +67,14 @@
       item.classList.toggle('active', active);
       item.setAttribute('aria-selected', String(active));
     });
-    $('[data-vertical-kicker]').textContent = data.kicker;
-    $('[data-vertical-title]').textContent = data.title;
-    $('[data-vertical-text]').textContent = data.text;
-    $('[data-vertical-list]').innerHTML = data.list.map(item => `<li>${item}</li>`).join('');
+    const t = (window.weloraT || (s => s));
+    $('[data-vertical-kicker]').textContent = t(data.kicker);
+    $('[data-vertical-title]').textContent = t(data.title);
+    $('[data-vertical-text]').textContent = t(data.text);
+    $('[data-vertical-list]').innerHTML = data.list.map(item => `<li>${t(item)}</li>`).join('');
     const image = $('[data-vertical-visual] img');
     image.src = data.image;
-    image.alt = data.alt;
+    image.alt = t(data.alt);
   }));
 
   const header = $('[data-header]');
@@ -92,7 +93,7 @@
     menuToggle?.setAttribute('aria-expanded', 'false');
   }));
 
-  const formatCurrency = value => new Intl.NumberFormat('it-IT', {
+  const formatCurrency = value => new Intl.NumberFormat({ en: 'en-GB', de: 'de-DE' }[window.weloraLang] || 'it-IT', {
     style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always'
   }).format(value);
 
@@ -127,12 +128,12 @@
 
     if (!leadForm.checkValidity()) {
       leadForm.reportValidity();
-      status.textContent = 'Controlla i campi obbligatori.';
+      status.textContent = (window.weloraT || (s => s))('Controlla i campi obbligatori.');
       return;
     }
 
     submit.disabled = true;
-    status.textContent = 'Invio in corso…';
+    status.textContent = (window.weloraT || (s => s))('Invio in corso…');
 
     try {
       const response = await fetch(leadForm.action, {
@@ -142,16 +143,16 @@
       });
       const payload = await response.json().catch(() => null);
       if (!response.ok || !payload?.ok) {
-        throw new Error(payload?.message || 'Invio non riuscito.');
+        throw new Error((window.weloraLang ? '' : payload?.message) || (window.weloraT || (s => s))('Invio non riuscito.'));
       }
 
-      status.textContent = payload.message;
+      status.textContent = window.weloraLang ? (window.weloraT || (s => s))('Richiesta inviata.') : payload.message;
       leadForm.reset();
       if (typeof window.gtag === 'function') {
         window.gtag('event', 'generate_lead', { form_name: 'demo_request' });
       }
     } catch (error) {
-      status.innerHTML = `${error.message || 'Invio non riuscito.'} Scrivi a <a href="mailto:commerciale@welora.it">commerciale@welora.it</a>.`;
+      status.innerHTML = `${error.message || (window.weloraT || (s => s))('Invio non riuscito.')} ${(window.weloraT || (s => s))('Scrivi a')} <a href="mailto:commerciale@welora.it">commerciale@welora.it</a>.`;
     } finally {
       submit.disabled = false;
     }
@@ -159,8 +160,8 @@
 
   const formResult = new URLSearchParams(location.search).get('form');
   const formStatus = $('[data-form-message]');
-  if (formResult === 'success' && formStatus) formStatus.textContent = 'Richiesta inviata. Controlla la tua email: ti abbiamo inviato una conferma Welora.';
-  if (formResult === 'error' && formStatus) formStatus.innerHTML = 'Invio non riuscito. Scrivi a <a href="mailto:commerciale@welora.it">commerciale@welora.it</a>.';
+  if (formResult === 'success' && formStatus) formStatus.textContent = (window.weloraT || (s => s))('Richiesta inviata. Controlla la tua email: ti abbiamo inviato una conferma Welora.');
+  if (formResult === 'error' && formStatus) formStatus.innerHTML = (window.weloraT || (s => s))('Invio non riuscito.') + ' ' + (window.weloraT || (s => s))('Scrivi a') + ' <a href="mailto:commerciale@welora.it">commerciale@welora.it</a>.';
 
   $('[data-year]').textContent = String(new Date().getFullYear());
 
