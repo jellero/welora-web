@@ -38,8 +38,8 @@ expect() { # descrizione atteso ottenuto
 
 # Pagine principali e tutte le pagine .html del sito, con l'indirizzo pulito.
 pages="/ /risorse /academy/ /guide/ /manuale/"
-for f in *.html guide/*.html en/*.html; do
-    case "$f" in en/index.html) pages="$pages /en/"; continue ;; esac
+for f in *.html guide/*.html en/*.html de/*.html; do
+    case "$f" in en/index.html|de/index.html) pages="$pages /${f%index.html}"; continue ;; esac
     case "$f" in index.html) continue ;; esac
     pages="$pages /${f%.html}"
 done
